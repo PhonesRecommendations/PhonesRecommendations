@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phones Recommendations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: cercano y profesional, una guía de compra que ayuda a elegir
+   IDEA el escaparate de una buena tienda de móviles: cada teléfono en su peana, con su ficha técnica impresa
+   PICTURE tres móviles dibujados en abanico sobre un campo verde profundo; cada tarjeta lleva su teléfono dibujado
+   COLOUR verde esmeralda dominante, verde bosque de soporte, coral como acento; fondo menta claro / noche verde
+   TYPE Plus Jakarta Sans 800 para titulares + Plus Jakarta Sans para texto
+   LAYOUT portada a todo ancho con buscador y teléfonos; debajo catálogo en rejilla, comparador, guía y pie */
+:root{color-scheme:light dark;--bg:light-dark(#eef8f2,#07130e);--ink:light-dark(#0b2018,#e7f4ec);--mut:light-dark(#4a6358,#9db8aa);--card:light-dark(#ffffff,#0f2019);--line:light-dark(#d3e8dc,#1e3a2e);--g:light-dark(#0b9a62,#2fd58e);--g2:#05402c;--gs:light-dark(#dff4e8,#123526);--ac:#ff6a45;--ac2:light-dark(#e8502b,#ff8a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,select,input{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;border:1.5px solid transparent;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
+.btn:focus-visible,select:focus-visible,input:focus-visible,.chip:focus-visible,.tab:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.btn:active{transform:translateY(1px)}
+.b-g{background:var(--g);color:#fff}.b-g:hover{background:color-mix(in srgb,var(--g) 85%,#000)}
+.b-o{background:transparent;color:var(--ink);border-color:var(--line)}.b-o:hover{border-color:var(--g);color:var(--g)}
+.b-a{background:var(--ac);color:#1a0b05}.b-a:hover{background:#ff845f}
+.sub{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--g2) 94%,transparent);backdrop-filter:blur(10px);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.logo b{color:#6ff0b3;font-weight:800}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav a{color:#d6f3e4;text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:10px}
+.nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+@media(max-width:600px){.nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}.nav a{flex:none;padding:8px 10px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Phones Recommendations, inicio">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="8" y="3" width="18" height="28" rx="5" fill="#0b9a62" stroke="#6ff0b3" stroke-width="2"/><path d="M12.5 17.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="7" r="4" fill="#ff6a45"/></svg>
+      <span>Phones <b>Recommendations</b></span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#picks">Nuestras elecciones</a>
+      <a href="#comparador">Comparador</a>
+      <a href="#guia">Guía de compra</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{background:radial-gradient(120% 90% at 85% 30%,#13865a 0%,#0a5a3d 38%,#05402c 70%,#04301f 100%);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1.2px,transparent 1.3px);background-size:22px 22px;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5.2vw,58px);font-weight:800;max-width:14ch}
+.hero p.lead{font-size:clamp(16px,1.6vw,18px);color:#d4f1e2;max-width:52ch;margin:18px 0 26px}
+.sbox{display:flex;gap:8px;background:#fff;border-radius:16px;padding:6px;max-width:520px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.sbox input{flex:1;border:0;outline:0;padding:10px 12px;font-size:16px;color:#0b2018;background:transparent;border-radius:10px}
+.qk{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.qk button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:600;font-size:14px}
+.qk button:hover{background:rgba(255,255,255,.2)}
+.stats{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}
+.stats div{font-size:14px;color:#bfe7d2}.stats strong{display:block;font-size:30px;color:#fff;font-weight:800;line-height:1.1}
+.stage{position:relative;height:clamp(300px,38vw,470px)}
+.stage .glow{position:absolute;left:50%;top:52%;width:78%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(111,240,179,.35),rgba(111,240,179,0) 65%)}
+.stage .ped{position:absolute;left:12%;right:12%;bottom:2%;height:12%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.45),rgba(0,0,0,0) 70%)}
+.stage .hp{position:absolute;bottom:6%;width:34%;transform-origin:50% 100%;animation:float 6s ease-in-out infinite}
+.stage .hp svg,.stage .hp img{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+.stage .hp:nth-child(3){left:8%;transform:rotate(-11deg);animation-delay:-2s}
+.stage .hp:nth-child(4){left:33%;width:38%;z-index:2}
+.stage .hp:nth-child(5){right:6%;transform:rotate(11deg);animation-delay:-4s}
+@keyframes float{50%{translate:0 -8px}}
+.tagc{position:absolute;z-index:3;right:2%;top:6%;background:var(--ac);color:#1a0b05;font-weight:800;font-size:14px;border-radius:14px;padding:10px 14px;transform:rotate(4deg);box-shadow:0 8px 18px rgba(0,0,0,.25)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{height:320px;order:-1;margin-bottom:-10px}.hero h1{max-width:none}}
+@media(max-width:600px){.stage{height:260px}.tagc{font-size:13px;padding:8px 10px}}
+</style>
+<section class="hero band" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>Encuentra el móvil que de verdad encaja contigo</h1>
+      <p class="lead">Fichas técnicas completas, explicadas en claro, y un comparador lado a lado. Aquí no vendemos nada: te ayudamos a fijarte en lo que importa antes de comprar.</p>
+      <form class="sbox" id="heroForm" role="search">
+        <input id="heroQ" type="search" placeholder="Busca por modelo o marca: Pixel, Galaxy, iPhone…" aria-label="Buscar teléfono">
+        <button class="btn b-a" type="submit">Buscar</button>
+      </form>
+      <div class="qk" aria-label="Búsquedas rápidas">
+        <button type="button" data-q="cam">Mejor cámara</button>
+        <button type="button" data-q="bat">Más batería</button>
+        <button type="button" data-q="cheap">Menos de 500 €</button>
+        <button type="button" data-q="fold">Plegables</button>
+      </div>
+      <div class="stats">
+        <div><strong id="stN">27</strong>teléfonos analizados</div>
+        <div><strong id="stB">8</strong>marcas</div>
+        <div><strong>30+</strong>datos por modelo</div>
+      </div>
+    </div>
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="glow"></div><div class="ped"></div>
+      <div class="hp"></div><div class="hp"></div><div class="hp"></div>
+      <div class="tagc">Compara antes de comprar</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cat h2{margin-bottom:6px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:600;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.ctl label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);font-weight:600;gap:2px}
+select,.inp{min-height:44px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 12px;font-size:16px}
+.inp{width:min(260px,100%)}
+.count{font-size:14px;color:var(--mut);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px color-mix(in srgb,var(--g2) 18%,transparent)}
+.pic{position:relative;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--g) 22%,var(--card)) 0%,var(--gs) 70%);height:220px;display:grid;place-items:center}
+.pic svg,.pic img{height:200px;width:auto;max-width:90%;object-fit:contain}
+.brand{position:absolute;left:12px;top:12px;background:var(--card);color:var(--ink);font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;border:1px solid var(--line)}
+.price{position:absolute;right:12px;top:12px;background:var(--g2);color:#fff;font-size:13px;font-weight:800;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.cb{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cb h3{font-size:20px;font-weight:800}
+.cb p{margin:0;font-size:15px;color:var(--mut)}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.keys span{font-size:13px;font-weight:600;background:var(--gs);color:var(--ink);border-radius:8px;padding:3px 8px;white-space:nowrap}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:6px}
+.amz{font-size:14px;font-weight:700;color:var(--ac2);text-decoration:none;text-align:center;padding:6px;min-height:36px}
+.amz:hover{text-decoration:underline}
+.empty{grid-column:1/-1;text-align:center;padding:48px 16px;border:2px dashed var(--line);border-radius:22px;color:var(--mut)}
+</style>
+<section class="band cat" id="catalogo">
+  <div class="wrap">
+    <h2>Catálogo de teléfonos</h2>
+    <p class="sub">Toca <strong>Saber más</strong> para ver la ficha completa o <strong>Comparar</strong> para enfrentarlo a otro modelo.</p>
+    <div class="bar">
+      <div class="chips" id="brands" aria-label="Filtrar por marca"></div>
+      <div class="ctl">
+        <label for="q">Buscar<input class="inp" id="q" type="search" placeholder="Modelo o marca"></label>
+        <label for="fp">Precio<select id="fp"><option value="all">Todos</option><option value="0-500">Hasta 500 €</option><option value="500-1000">500 – 1.000 €</option><option value="1000-9999">Más de 1.000 €</option></select></label>
+        <label for="so">Ordenar<select id="so"><option value="rec">Recomendados</option><option value="pa">Precio: menor a mayor</option><option value="pd">Precio: mayor a menor</option><option value="bat">Más batería</option><option value="lig">Más ligeros</option><option value="chg">Carga más rápida</option></select></label>
+      </div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.picks{background:var(--g2);color:#fff}
+.picks .sub{color:#bfe7d2}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:24px}
+.pkc{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:12px 14px;cursor:pointer;color:#fff;text-align:left;min-height:100px}
+.pkc:hover{background:rgba(255,255,255,.12)}
+.pkc svg,.pkc img{height:86px;width:auto;max-width:76px;object-fit:contain;justify-self:center}
+.pkc small{display:block;color:#6ff0b3;font-weight:700;font-size:13px}
+.pkc strong{display:block;font-size:18px;line-height:1.2}
+.pkc span{display:block;font-size:14px;color:#cfe9dc;margin-top:2px}
+</style>
+<section class="band picks" id="picks">
+  <div class="wrap">
+    <h2>Nuestras elecciones rápidas</h2>
+    <p class="sub">Si tienes prisa, empieza por aquí. Cada uno destaca en algo concreto.</p>
+    <div class="pk" id="pk"></div>
+  </div>
+</section>
+
+<style>
+.cmp h2{margin-bottom:6px}
+.sels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 16px}
+.sels label{font-size:13px;font-weight:700;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+.ctab{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.scroll{overflow-x:auto}
+table.ct{width:100%;border-collapse:collapse;min-width:560px}
+.ct th,.ct td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px}
+.ct thead th{background:var(--gs);vertical-align:bottom}
+.ct thead th:first-child{width:22%}
+.ct th.rl{font-weight:700;color:var(--mut);font-size:14px}
+.ct tbody tr:last-child td,.ct tbody tr:last-child th{border-bottom:0}
+.ch{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.ch svg,.ch img{height:96px;width:auto;max-width:120px;object-fit:contain}
+.ch strong{font-size:16px;line-height:1.2}
+.win{display:inline-block;margin-left:6px;background:var(--g);color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;vertical-align:1px}
+td.best{background:color-mix(in srgb,var(--g) 9%,transparent)}
+.mb{height:6px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden}
+.mb i{display:block;height:100%;background:var(--g);border-radius:4px}
+.verd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;padding:16px;border-top:1px solid var(--line)}
+.verd div{background:var(--gs);border-radius:14px;padding:12px 14px;font-size:15px}
+.verd strong{display:block;font-size:16px}
+@media(max-width:600px){.sels{grid-template-columns:minmax(0,1fr)}.ct th,.ct td{padding:8px 8px;font-size:13px}.ch svg,.ch img{height:70px}}
+</style>
+<section class="band cmp" id="comparador">
+  <div class="wrap">
+    <h2>Comparador lado a lado</h2>
+    <p class="sub">Elige hasta tres teléfonos. Marcamos en verde el que gana en cada dato medible.</p>
+    <div class="sels">
+      <label for="c1">Teléfono 1<select id="c1"></select></label>
+      <label for="c2">Teléfono 2<select id="c2"></select></label>
+      <label for="c3">Teléfono 3<select id="c3"></select></label>
+    </div>
+    <div class="ctab" id="cmpMain"></div>
+  </div>
+</section>
+
+<style>
+.guide{background:var(--card);border-block:1px solid var(--line)}
+.gg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.gi{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--bg)}
+.gi svg{width:40px;height:40px;margin-bottom:8px}
+.gi h3{font-size:19px;margin-bottom:6px}
+.gi p{margin:0;font-size:15px;color:var(--mut)}
+@media(max-width:900px){.gg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.gg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band guide" id="guia">
+  <div class="wrap">
+    <h2>En qué fijarte antes de comprar</h2>
+    <p class="sub">Seis cosas que marcan la diferencia en el día a día, más allá del márketing.</p>
+    <div class="gg">
+      <div class="gi"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="5" fill="var(--g)"/><rect x="14" y="14" width="12" height="12" rx="2" fill="#fff"/><path d="M14 4v4M20 4v4M26 4v4M14 32v4M20 32v4M26 32v4M4 14h4M4 20h4M4 26h4M32 14h4M32 20h4M32 26h4" stroke="var(--g)" stroke-width="2"/></svg><h3>Procesador</h3><p>Marca la fluidez durante años. Snapdragon 8 Elite Gen 5, A19 Pro o Dimensity 9500 van sobrados; un gama media actual es de sobra para redes, fotos y vídeo.</p></div>
+      <div class="gi"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="11" y="3" width="18" height="34" rx="4" fill="var(--g)"/><rect x="13" y="7" width="14" height="25" rx="2" fill="#fff"/><path d="M15 26l4-6 3 4 2-2 3 4" stroke="var(--ac)" stroke-width="2" fill="none"/></svg><h3>Pantalla</h3><p>Busca OLED y 120 Hz: se nota al deslizar. El brillo máximo importa si usas el móvil al sol. Más de 6,7″ es cómodo para series, pero pesa más.</p></div>
+      <div class="gi"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="11" width="32" height="22" rx="5" fill="var(--g)"/><circle cx="20" cy="22" r="7" fill="#fff"/><circle cx="20" cy="22" r="3.5" fill="var(--g2)"/><rect x="14" y="7" width="12" height="5" rx="2" fill="var(--g)"/></svg><h3>Cámaras</h3><p>Los megapíxeles no lo son todo: cuenta el tamaño del sensor y el procesado. Si haces fotos de lejos, que tenga teleobjetivo óptico real (3x o 5x).</p></div>
+      <div class="gi"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="11" width="27" height="18" rx="4" fill="var(--g)"/><rect x="32" y="16" width="4" height="8" rx="1.5" fill="var(--g)"/><path d="M20 13l-5 8h5l-2 6 6-9h-5l2-5z" fill="#fff"/></svg><h3>Batería y carga</h3><p>Más mAh suele ser más horas, pero la eficiencia del chip cuenta tanto como la capacidad. La carga rápida (60 W o más) te salva cuando vas con prisa.</p></div>
+      <div class="gi"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="var(--g)"/><path d="M20 11v10l6 4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg><h3>Actualizaciones</h3><p>Siete años de actualizaciones convierten un móvil caro en una buena inversión. Mira cuántas versiones de sistema y años de seguridad promete la marca.</p></div>
+      <div class="gi"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l13 5v10c0 9-6 15-13 17C13 34 7 28 7 19V9z" fill="var(--g)"/><path d="M20 13c-3 4-5 7-5 9.5a5 5 0 0010 0C25 20 23 17 20 13z" fill="#fff"/></svg><h3>Resistencia</h3><p>IP68 aguanta inmersión en agua dulce; IP69 suma chorros a presión. Los plegables suelen quedarse en IP48: cuidado con el polvo y la arena.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{background:#04261a;color:#cfe9dc}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+.foot p{margin:0 0 10px;font-size:14px}
+.foot strong{color:#fff}
+.foot .logo{margin-bottom:12px}
+.disc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px}
+@media(max-width:700px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band foot">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#inicio"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><rect x="8" y="3" width="18" height="28" rx="5" fill="#0b9a62" stroke="#6ff0b3" stroke-width="2"/><path d="M12.5 17.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Phones <b>Recommendations</b></span></a>
+      <p>Guía independiente para elegir móvil con calma. Analizamos fichas técnicas, las explicamos en claro y te dejamos comparar sin presiones.</p>
+      <p>Contacto: <strong>hola@phonesrecommendations.es</strong></p>
+    </div>
+    <div class="disc">
+      <p><strong>Aviso de afiliación.</strong> Como Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables. Esto no cambia el precio que pagas.</p>
+      <p>Precios de lanzamiento orientativos en euros. Las especificaciones pueden variar según mercado y versión: confirma siempre la ficha del fabricante antes de comprar. Las imágenes de los modelos sin foto son ilustraciones, no fotografías oficiales.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+.ov{position:fixed;inset:0;z-index:50;background:rgba(2,20,13,.6);backdrop-filter:blur(3px);display:none;align-items:flex-start;justify-content:center;padding:clamp(8px,3vw,40px);overflow-y:auto}
+.ov.on{display:flex}
+.md{background:var(--bg);color:var(--ink);border-radius:24px;width:min(980px,100%);overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.mh{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:18px;align-items:center;padding:20px 22px;background:linear-gradient(135deg,#05402c,#0b7a4f);color:#fff}
+.mh svg,.mh img{height:150px;width:auto;max-width:140px;object-fit:contain;justify-self:center;display:block}
+.mh h3{font-size:clamp(24px,3.4vw,34px);font-weight:800}
+.mh p{margin:6px 0 0;color:#d4f1e2;font-size:15px}
+.mh .pr{display:inline-block;margin-top:10px;background:var(--ac);color:#1a0b05;font-weight:800;border-radius:10px;padding:4px 10px;font-size:14px}
+.x{align-self:start;width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;cursor:pointer;line-height:1}
+.x:hover{background:rgba(255,255,255,.25)}
+.tabs{display:flex;gap:6px;padding:12px 18px 0;background:var(--card);border-bottom:1px solid var(--line)}
+.tab{border:0;background:transparent;color:var(--mut);font-weight:700;font-size:16px;padding:12px 16px;min-height:44px;cursor:pointer;border-bottom:3px solid transparent}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--g)}
+.pane{padding:20px 22px 24px}
+.hl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.hl div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.hl small{display:block;color:var(--mut);font-size:13px;font-weight:600}
+.hl strong{font-size:18px;white-space:nowrap}
+.pc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.pc div{border-radius:14px;padding:12px 14px;font-size:15px}
+.pc ul{margin:6px 0 0;padding-left:18px}
+.pc .p{background:color-mix(in srgb,var(--g) 12%,var(--card))}
+.pc .c{background:color-mix(in srgb,var(--ac) 12%,var(--card))}
+.pc h4{margin:0;font-size:15px}
+.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.sg h4{margin:0 0 6px;font-size:15px;color:var(--g)}
+.sg dl{margin:0;display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:6px 12px;font-size:14px}
+.sg dt{color:var(--mut);font-weight:600}
+.sg dd{margin:0}
+.mf{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.mf .sub{font-size:13px}
+.msel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.msel label{font-size:13px;font-weight:700;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+@media(max-width:700px){.mh{grid-template-columns:90px minmax(0,1fr) auto;padding:16px}.mh svg,.mh img{height:100px}.hl{grid-template-columns:repeat(2,minmax(0,1fr))}.spec,.pc,.msel{grid-template-columns:minmax(0,1fr)}.pane{padding:16px}}
+</style>
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="md" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="mh">
+      <div id="mPic"></div>
+      <div><h3 id="mTitle"></h3><p id="mDesc"></p><span class="pr" id="mPrice"></span></div>
+      <button class="x" id="mClose" aria-label="Cerrar">×</button>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tInfo" aria-selected="true" aria-controls="pInfo">Saber más</button>
+      <button class="tab" role="tab" id="tCmp" aria-selected="false" aria-controls="pCmp">Comparar</button>
+    </div>
+    <div class="pane" id="pInfo" role="tabpanel" aria-labelledby="tInfo"></div>
+    <div class="pane" id="pCmp" role="tabpanel" aria-labelledby="tCmp" hidden>
+      <div class="msel">
+        <label for="m2">Compararlo con<select id="m2"></select></label>
+        <label for="m3">Y también con (opcional)<select id="m3"></select></label>
+      </div>
+      <div class="ctab" id="cmpModal"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+/* Cambia esta etiqueta por tu ID de Amazon Afiliados (por ejemplo: miweb-21) */
+const TAG='TU-ID-21';
+
+const P=[
+{id:'ip17pm',b:'Apple',n:'iPhone 17 Pro Max',p:1469,c:'#e2702f',cam:'apro',
+d:'El iPhone más completo: pantalla enorme, triple cámara de 48 MP con zoom 4x y la mayor autonomía de un iPhone.',
+ideal:['Fotografía y vídeo','Autonomía'],pros:['Batería de las mejores en iPhone','Teleobjetivo 4x de 48 MP','Vídeo profesional (ProRes RAW, Dolby Vision)'],cons:['Precio muy alto','Pesado: 231 g'],
+num:{in:6.9,hz:120,mah:4832,w:40,g:231,ram:12,st:2048,upd:6,nc:3},
+scr:'Super Retina XDR OLED, ProMotion, siempre activa, hasta 3.000 nits',res:'2868 × 1320 px',hzt:'1–120 Hz adaptativa',
+chip:'Apple A19 Pro (CPU 6 núcleos, GPU 6 núcleos)',ramt:'12 GB',sto:'256 GB / 512 GB / 1 TB / 2 TB',
+cm:'48 MP Fusion, f/1.78, OIS por desplazamiento del sensor',cu:'48 MP, f/2.2, 120°',ct:'48 MP, 4x (100 mm), f/2.8; zoom óptico de calidad 8x',cf:'18 MP Center Stage',vid:'4K a 120 fps Dolby Vision, ProRes RAW, Apple Log 2',
+bat:'≈4.832 mAh (dato de terceros) · hasta 37 h de vídeo',ch:'40 W (50 % en 20 min)',wl:'MagSafe y Qi2.2 hasta 25 W',
+dims:'163,4 × 78,0 × 8,75 mm',mat:'Aluminio unibody, Ceramic Shield 2, cámara de vapor',ip:'IP68 (6 m, 30 min)',
+os:'iOS 26',updt:'Sin plazo oficial; Apple suele dar 6–7 años',conn:'5G, Wi‑Fi 7 (chip N1), Bluetooth 6, USB‑C 3 (10 Gb/s)',ext:'Face ID, Dynamic Island, botón Control de Cámara, botón de Acción'},
+
+{id:'ip17p',b:'Apple',n:'iPhone 17 Pro',p:1319,c:'#2f4c72',cam:'apro',
+d:'Toda la potencia del Pro Max en un tamaño de 6,3″ que se maneja con una mano.',
+ideal:['Compacto premium','Fotografía'],pros:['Mismo trío de cámaras que el Pro Max','Pantalla ProMotion muy brillante','Muy buen rendimiento sostenido'],cons:['Batería menor que el Pro Max','Caro para su tamaño'],
+num:{in:6.3,hz:120,mah:3998,w:40,g:204,ram:12,st:1024,upd:6,nc:3},
+scr:'Super Retina XDR OLED, ProMotion, siempre activa, hasta 3.000 nits',res:'2622 × 1206 px',hzt:'1–120 Hz adaptativa',
+chip:'Apple A19 Pro (CPU 6 núcleos, GPU 6 núcleos)',ramt:'12 GB',sto:'256 GB / 512 GB / 1 TB',
+cm:'48 MP Fusion, f/1.78, OIS por desplazamiento del sensor',cu:'48 MP, f/2.2, 120°',ct:'48 MP, 4x (100 mm), f/2.8; zoom óptico de calidad 8x',cf:'18 MP Center Stage',vid:'4K a 120 fps Dolby Vision, ProRes RAW, Apple Log 2',
+bat:'≈3.998 mAh (dato de terceros) · hasta 31 h de vídeo',ch:'40 W (50 % en 20 min)',wl:'MagSafe y Qi2.2 hasta 25 W',
+dims:'150,0 × 71,9 × 8,75 mm',mat:'Aluminio unibody, Ceramic Shield 2, cámara de vapor',ip:'IP68 (6 m, 30 min)',
+os:'iOS 26',updt:'Sin plazo oficial; Apple suele dar 6–7 años',conn:'5G, Wi‑Fi 7 (chip N1), Bluetooth 6, USB‑C 3 (10 Gb/s)',ext:'Face ID, Dynamic Island, Control de Cámara, botón de Acción'},
+
+{id:'ipair',b:'Apple',n:'iPhone Air',p:1219,c:'#b9d3e8',cam:'air',
+d:'El iPhone más fino jamás hecho: 5,64 mm y 165 g, con chip Pro y una sola cámara principal.',
+ideal:['Diseño y ligereza'],pros:['Increíblemente fino y ligero','Pantalla de 6,5″ ProMotion','Chip A19 Pro'],cons:['Solo una cámara trasera','Batería justa','Solo eSIM'],
+num:{in:6.5,hz:120,mah:3149,w:20,g:165,ram:12,st:1024,upd:6,nc:1},
+scr:'Super Retina XDR OLED, ProMotion, siempre activa, hasta 3.000 nits',res:'2736 × 1260 px',hzt:'1–120 Hz adaptativa',
+chip:'Apple A19 Pro (CPU 6 núcleos, GPU 5 núcleos)',ramt:'12 GB',sto:'256 GB / 512 GB / 1 TB',
+cm:'48 MP Fusion, f/1.6, OIS; modo 2x de calidad óptica',cu:'',ct:'',cf:'18 MP Center Stage',vid:'4K a 60 fps Dolby Vision',
+bat:'≈3.149 mAh (dato de terceros) · hasta 27 h de vídeo',ch:'Carga rápida: 50 % en unos 30 min',wl:'MagSafe hasta 20 W, Qi2',
+dims:'156,2 × 74,7 × 5,64 mm',mat:'Marco de titanio, Ceramic Shield 2 delante y detrás',ip:'IP68 (6 m, 30 min)',
+os:'iOS 26',updt:'Sin plazo oficial; Apple suele dar 6–7 años',conn:'5G (módem C1X), Wi‑Fi 7 (N1), Bluetooth 6, USB‑C 2. Solo eSIM',ext:'Face ID, Dynamic Island, Control de Cámara'},
+
+{id:'ip17',b:'Apple',n:'iPhone 17',p:959,c:'#c9bfe2',cam:'adual',
+d:'El iPhone base que por fin estrena pantalla a 120 Hz, doble cámara de 48 MP y 256 GB de serie.',
+ideal:['Equilibrio','Primer iPhone'],pros:['ProMotion a 120 Hz por primera vez en el base','256 GB de base','Gran angular de 48 MP'],cons:['Sin teleobjetivo','USB‑C lento (USB 2)'],
+num:{in:6.3,hz:120,mah:3692,w:40,g:177,ram:8,st:512,upd:6,nc:2},
+scr:'Super Retina XDR OLED, ProMotion, siempre activa, hasta 3.000 nits',res:'2622 × 1206 px',hzt:'1–120 Hz adaptativa',
+chip:'Apple A19 (CPU 6 núcleos, GPU 5 núcleos)',ramt:'8 GB',sto:'256 GB / 512 GB',
+cm:'48 MP Fusion, f/1.6, OIS por desplazamiento del sensor; 2x de calidad óptica',cu:'48 MP, f/2.2, 120°',ct:'',cf:'18 MP Center Stage',vid:'4K a 60 fps Dolby Vision',
+bat:'≈3.692 mAh (dato de terceros) · hasta 30 h de vídeo',ch:'40 W (50 % en 20 min)',wl:'MagSafe y Qi2.2 hasta 25 W',
+dims:'149,6 × 71,5 × 7,95 mm',mat:'Aluminio, Ceramic Shield 2',ip:'IP68 (6 m, 30 min)',
+os:'iOS 26',updt:'Sin plazo oficial; Apple suele dar 6–7 años',conn:'5G, Wi‑Fi 7 (N1), Bluetooth 6, USB‑C 2',ext:'Face ID, Dynamic Island, Control de Cámara, botón de Acción'},
+
+{id:'ip16e',b:'Apple',n:'iPhone 16e',p:709,c:'#f1f1ee',cam:'single',
+d:'La puerta de entrada a iPhone: chip A18, cámara de 48 MP y gran autonomía a un precio más contenido.',
+ideal:['Precio','Autonomía'],pros:['Buena batería para su tamaño','Chip A18 con Apple Intelligence','Precio más asequible'],cons:['Pantalla a 60 Hz','Sin MagSafe','Una sola cámara'],
+num:{in:6.1,hz:60,mah:3961,w:20,g:167,ram:8,st:512,upd:6,nc:1},
+scr:'Super Retina XDR OLED, hasta 1.200 nits (HDR)',res:'2532 × 1170 px',hzt:'60 Hz',
+chip:'Apple A18 (CPU 6 núcleos, GPU 4 núcleos)',ramt:'8 GB',sto:'128 GB / 256 GB / 512 GB',
+cm:'48 MP Fusion, f/1.6, OIS; 2x de calidad óptica',cu:'',ct:'',cf:'12 MP con enfoque automático',vid:'4K a 60 fps Dolby Vision',
+bat:'≈3.961 mAh (dato de terceros) · hasta 26 h de vídeo',ch:'Carga rápida: 50 % en 30 min (adaptador de 20 W)',wl:'Qi hasta 7,5 W (sin MagSafe)',
+dims:'146,7 × 71,5 × 7,8 mm',mat:'Aluminio y vidrio',ip:'IP68 (6 m, 30 min)',
+os:'iOS 26',updt:'Sin plazo oficial; Apple suele dar 6–7 años',conn:'5G (módem C1), Wi‑Fi 6, Bluetooth 5.3, USB‑C 2',ext:'Face ID (notch), botón de Acción'},
+
+{id:'s26u',b:'Samsung',n:'Galaxy S26 Ultra',p:1469,c:'#4b3f78',cam:'sam4',
+d:'El Android más completo: 200 MP, dos teleobjetivos, S Pen integrado y pantalla con modo privacidad.',
+ideal:['Fotografía con zoom','Productividad'],pros:['Zoom 3x y 5x reales','S Pen incluido','Pantalla con modo privacidad','7 años de actualizaciones'],cons:['Grande y caro','Batería igual que generaciones anteriores'],
+num:{in:6.9,hz:120,mah:5000,w:60,g:214,ram:16,st:1024,upd:7,nc:4},
+scr:'Dynamic AMOLED 2X, Privacy Display, Gorilla Armor 2',res:'3120 × 1440 px (QHD+)',hzt:'1–120 Hz adaptativa',
+chip:'Snapdragon 8 Elite Gen 5 for Galaxy',ramt:'12 GB (16 GB con 1 TB)',sto:'256 GB / 512 GB / 1 TB',
+cm:'200 MP, f/1.4, OIS',cu:'50 MP, f/1.9, con autofoco',ct:'10 MP 3x (f/2.4, OIS) + 50 MP 5x periscopio (f/2.8, OIS)',cf:'12 MP con Dual Pixel AF',vid:'8K a 30 fps, 4K a 120 fps',
+bat:'5.000 mAh',ch:'Super Fast Charging 3.0: hasta 75 % en 30 min',wl:'Carga inalámbrica rápida e inversa',
+dims:'Unos 7,9 mm de grosor · ≈214 g',mat:'Marco de aluminio, Gorilla Armor 2',ip:'IP68',
+os:'Android 16 con One UI 8.5',updt:'7 años de sistema y seguridad',conn:'5G, Wi‑Fi 7, Bluetooth 5.4, UWB, USB‑C 3.2',ext:'S Pen integrado, Galaxy AI, lector de huellas ultrasónico'},
+
+{id:'s26p',b:'Samsung',n:'Galaxy S26+',p:1269,c:'#a9c6e6',cam:'sam3',
+d:'Pantalla grande QHD+ y batería generosa sin dar el salto al Ultra.',
+ideal:['Pantalla grande','Equilibrio'],pros:['Pantalla QHD+ de 6,7″','Carga a 45 W','7 años de actualizaciones'],cons:['Exynos en Europa','Mismas cámaras que el S26 básico'],
+num:{in:6.7,hz:120,mah:4900,w:45,g:190,ram:12,st:512,upd:7,nc:3},
+scr:'Dynamic AMOLED 2X, Gorilla Armor 2',res:'3120 × 1440 px (QHD+)',hzt:'1–120 Hz adaptativa',
+chip:'Samsung Exynos 2600 (Europa)',ramt:'12 GB',sto:'256 GB / 512 GB',
+cm:'50 MP, f/1.8, OIS',cu:'12 MP, 120°',ct:'10 MP 3x, f/2.4, OIS',cf:'12 MP con Dual Pixel AF',vid:'8K a 30 fps, 4K a 60 fps',
+bat:'4.900 mAh',ch:'45 W Super Fast Charging 2.0',wl:'Carga inalámbrica e inversa',
+dims:'≈190 g',mat:'Armor Aluminium, Gorilla Armor 2',ip:'IP68',
+os:'Android 16 con One UI 8.5',updt:'7 años de sistema y seguridad',conn:'5G, Wi‑Fi 7, Bluetooth 5.4, UWB, USB‑C 3.2',ext:'Galaxy AI, lector de huellas ultrasónico'},
+
+{id:'s26',b:'Samsung',n:'Galaxy S26',p:999,c:'#2b2c31',cam:'sam3',
+d:'Compacto, ligero (167 g) y con triple cámara con zoom 3x. Un gama alta pensado para el bolsillo.',
+ideal:['Compacto','Equilibrio'],pros:['Muy ligero y fino','Teleobjetivo 3x','7 años de actualizaciones'],cons:['Carga de solo 25 W','Batería algo justa'],
+num:{in:6.3,hz:120,mah:4300,w:25,g:167,ram:12,st:512,upd:7,nc:3},
+scr:'Dynamic AMOLED 2X, Gorilla Armor 2',res:'2340 × 1080 px (FHD+)',hzt:'1–120 Hz adaptativa',
+chip:'Samsung Exynos 2600 (Europa)',ramt:'12 GB',sto:'256 GB / 512 GB',
+cm:'50 MP, f/1.8, OIS',cu:'12 MP, 120°',ct:'10 MP 3x, f/2.4, OIS',cf:'12 MP con Dual Pixel AF',vid:'8K a 30 fps, 4K a 60 fps',
+bat:'4.300 mAh',ch:'25 W',wl:'Carga inalámbrica e inversa',
+dims:'Algo menos de 7 mm de grosor · 167 g',mat:'Armor Aluminium, Gorilla Armor 2',ip:'IP68',
+os:'Android 16 con One UI 8.5',updt:'7 años de sistema y seguridad',conn:'5G, Wi‑Fi 7, Bluetooth 5.4, USB‑C 3.2',ext:'Galaxy AI, lector de huellas ultrasónico'},
+
+{id:'zf7',b:'Samsung',n:'Galaxy Z Fold7',p:2099,c:'#2d4060',cam:'fold',
+d:'Un móvil que se abre en una tablet de 8″. El plegable de libro más fino y ligero de Samsung.',
+ideal:['Productividad','Plegable'],pros:['Pantalla interior de 8″','Muy fino: 8,9 mm cerrado','Cámara de 200 MP'],cons:['Precio muy alto','IP48: sensible al polvo','Carga de 25 W'],
+num:{in:8.0,hz:120,mah:4400,w:25,g:215,ram:16,st:1024,upd:7,nc:3},
+scr:'Interior 8,0″ Dynamic AMOLED 2X · Exterior 6,5″ Dynamic AMOLED 2X',res:'Interior 2184 × 1968 px · Exterior 2520 × 1080 px',hzt:'Hasta 120 Hz en ambas',
+chip:'Snapdragon 8 Elite for Galaxy',ramt:'12 GB (16 GB con 1 TB)',sto:'256 GB / 512 GB / 1 TB',
+cm:'200 MP, f/1.7, OIS',cu:'12 MP, 123°',ct:'10 MP 3x, OIS',cf:'10 MP exterior + 10 MP interior',vid:'8K a 30 fps',
+bat:'4.400 mAh',ch:'25 W',wl:'15 W, inversa 4,5 W',
+dims:'Cerrado 158,4 × 72,8 × 8,9 mm · abierto 4,2 mm · 215 g',mat:'Armor Aluminium, Gorilla Glass Ceramic 2',ip:'IP48',
+os:'Android 16 con One UI 8',updt:'7 años de sistema y seguridad',conn:'5G, Wi‑Fi 7, Bluetooth 5.4, UWB, USB‑C 3.2',ext:'Multiventana, Galaxy AI, bisagra Armor FlexHinge'},
+
+{id:'zfl7',b:'Samsung',n:'Galaxy Z Flip7',p:1219,c:'#e0675c',cam:'flip',
+d:'Plegable de concha con pantalla exterior de 4,1″ de borde a borde. Cabe en cualquier bolsillo.',
+ideal:['Plegable','Estilo'],pros:['Pantalla exterior grande y útil','Muy compacto cerrado','Batería mayor que el Flip6'],cons:['Sin teleobjetivo','IP48'],
+num:{in:6.9,hz:120,mah:4300,w:25,g:188,ram:12,st:512,upd:7,nc:2},
+scr:'Interior 6,9″ Dynamic AMOLED 2X · Exterior FlexWindow 4,1″ Super AMOLED',res:'Interior 2520 × 1080 px · Exterior 948 × 1048 px',hzt:'Interior 1–120 Hz · Exterior 60–120 Hz',
+chip:'Samsung Exynos 2500',ramt:'12 GB',sto:'256 GB / 512 GB',
+cm:'50 MP, f/1.8, OIS',cu:'12 MP, 123°',ct:'',cf:'10 MP',vid:'4K a 60 fps',
+bat:'4.300 mAh',ch:'25 W',wl:'15 W, inversa 4,5 W',
+dims:'Cerrado 13,7 mm · abierto 6,5 mm · 188 g',mat:'Armor Aluminium, Gorilla Glass Victus 2',ip:'IP48',
+os:'Android 16 con One UI 8',updt:'7 años de sistema y seguridad',conn:'5G, Wi‑Fi 7, Bluetooth 5.4, USB‑C',ext:'Modo Flex, selfies con la cámara principal, Galaxy AI'},
+
+{id:'a56',b:'Samsung',n:'Galaxy A56 5G',p:499,c:'#c8ccd2',cam:'sam3',
+d:'Gama media muy redonda: buena pantalla, IP67, carga de 45 W y seis años de actualizaciones.',
+ideal:['Calidad‑precio','Larga vida'],pros:['6 años de actualizaciones','Carga a 45 W','Resistente IP67'],cons:['Sin teleobjetivo','Macro de 5 MP poco útil'],
+num:{in:6.7,hz:120,mah:5000,w:45,g:198,ram:8,st:256,upd:6,nc:3},
+scr:'Super AMOLED, Gorilla Glass Victus+, hasta 1.200 nits',res:'2340 × 1080 px (FHD+)',hzt:'120 Hz',
+chip:'Samsung Exynos 1580',ramt:'8 GB',sto:'128 GB / 256 GB',
+cm:'50 MP, f/1.8, OIS',cu:'12 MP, f/2.2',ct:'',cf:'12 MP',vid:'4K a 30 fps',
+bat:'5.000 mAh',ch:'45 W',wl:'No',
+dims:'162,2 × 77,5 × 7,4 mm · 198 g',mat:'Marco metálico, trasera de vidrio',ip:'IP67',
+os:'Android 15 con One UI 7 (actualizable)',updt:'6 años de sistema y seguridad',conn:'5G, Wi‑Fi 6E, Bluetooth 5.3, NFC, USB‑C',ext:'Awesome Intelligence, cámara macro de 5 MP'},
+
+{id:'a36',b:'Samsung',n:'Galaxy A36 5G',p:379,c:'#c7b9e8',cam:'sam3',
+d:'Lo esencial bien hecho por menos de 400 €: AMOLED a 120 Hz, IP67 y seis años de soporte.',
+ideal:['Precio','Larga vida'],pros:['Muy buen soporte de software','Pantalla AMOLED a 120 Hz','IP67'],cons:['Gran angular de solo 8 MP','Rendimiento justo para juegos'],
+num:{in:6.7,hz:120,mah:5000,w:45,g:195,ram:8,st:256,upd:6,nc:3},
+scr:'Super AMOLED, Gorilla Glass Victus+',res:'2340 × 1080 px (FHD+)',hzt:'120 Hz',
+chip:'Snapdragon 6 Gen 3',ramt:'6 GB / 8 GB',sto:'128 GB / 256 GB',
+cm:'50 MP, f/1.8, OIS',cu:'8 MP, f/2.2',ct:'',cf:'12 MP',vid:'4K a 30 fps',
+bat:'5.000 mAh',ch:'45 W',wl:'No',
+dims:'162,9 × 78,2 × 7,4 mm · 195 g',mat:'Marco de plástico, trasera de vidrio',ip:'IP67',
+os:'Android 15 con One UI 7 (actualizable)',updt:'6 años de sistema y seguridad',conn:'5G, Wi‑Fi 6, Bluetooth 5.4, NFC, USB‑C',ext:'Cámara macro de 5 MP, Awesome Intelligence'},
+
+{id:'x17u',b:'Xiaomi',n:'Xiaomi 17 Ultra',p:1499,c:'#2f5c49',cam:'circle',
+d:'Una cámara de fotos con teléfono: sensor de 1″ y teleobjetivo de 200 MP con zoom óptico continuo, firmado por Leica.',
+ideal:['Fotografía','Zoom'],pros:['Sensor principal de 1″','Zoom óptico continuo 75–100 mm','Carga de 90 W y 50 W inalámbrica'],cons:['Precio alto','Batería menor que la versión china'],
+num:{in:6.9,hz:120,mah:6000,w:90,g:218,ram:16,st:1024,upd:6,nc:3},
+scr:'AMOLED LTPO, 1.5K',res:'2608 × 1200 px',hzt:'1–120 Hz adaptativa',
+chip:'Snapdragon 8 Elite Gen 5',ramt:'16 GB',sto:'512 GB / 1 TB',
+cm:'50 MP Light Fusion 1050L de 1″ (LOFIC), óptica Leica',cu:'50 MP',ct:'200 MP periscopio, zoom óptico continuo 75–100 mm',cf:'50 MP, f/2.2',vid:'4K a 120 fps Dolby Vision',
+bat:'6.000 mAh (versión global)',ch:'90 W HyperCharge',wl:'50 W HyperCharge inalámbrica',
+dims:'162,9 × 77,6 × 8,3 mm · 218,4 g',mat:'Marco de aluminio, Xiaomi Shield Glass',ip:'IP68',
+os:'Android 16 con HyperOS 3',updt:'Varios años de sistema y seguridad (consulta la política de Xiaomi)',conn:'5G, Wi‑Fi 7, Bluetooth 5.4, NFC, infrarrojos, USB‑C 3.2',ext:'Kit fotográfico opcional con empuñadura'},
+
+{id:'x17',b:'Xiaomi',n:'Xiaomi 17',p:999,c:'#b8d6e6',cam:'xsq',
+d:'Compacto de 6,3″ con una batería enorme de 6.330 mAh y tres cámaras de 50 MP Leica.',
+ideal:['Autonomía','Compacto'],pros:['Batería enorme para su tamaño','Tres cámaras de 50 MP','100 W con cable y 50 W sin cable'],cons:['HyperOS con publicidad en algunas apps','Zoom de solo 2,6x'],
+num:{in:6.3,hz:120,mah:6330,w:100,g:191,ram:12,st:512,upd:6,nc:3},
+scr:'AMOLED LTPO CrystalRes, hasta 3.500 nits, 12 bits',res:'2656 × 1220 px',hzt:'1–120 Hz adaptativa',
+chip:'Snapdragon 8 Elite Gen 5',ramt:'12 GB',sto:'256 GB / 512 GB',
+cm:'50 MP Light Fusion 950 (1/1,31″), f/1.67, OIS, Leica Summilux',cu:'50 MP, 102°',ct:'50 MP 60 mm (≈2,6x), f/2.0, OIS, macro a 10 cm',cf:'50 MP, f/2.2, autofoco',vid:'4K a 60 fps Dolby Vision en todas las cámaras',
+bat:'6.330 mAh silicio‑carbono (versión global)',ch:'100 W HyperCharge',wl:'50 W inalámbrica, 22,5 W inversa',
+dims:'151,1 × 71,8 × 8,06 mm · 191 g',mat:'Marco de aluminio, Xiaomi Shield Glass',ip:'IP68',
+os:'Android 16 con HyperOS 3',updt:'Varios años de sistema y seguridad (consulta la política de Xiaomi)',conn:'5G, Wi‑Fi 7, Bluetooth 5.4, NFC, infrarrojos, USB‑C 3.2',ext:'Huella ultrasónica, altavoces estéreo Dolby Atmos'},
+
+{id:'x15tp',b:'Xiaomi',n:'Xiaomi 15T Pro',p:799,c:'#b49c7c',cam:'xsq',
+d:'Gama alta a precio razonable: zoom periscópico 5x Leica, pantalla a 144 Hz y carga de 90 W.',
+ideal:['Calidad‑precio','Zoom'],pros:['Teleobjetivo 5x por debajo de 800 €','Pantalla de 144 Hz','Carga inalámbrica de 50 W'],cons:['Gran angular de 12 MP','Grande: 6,83″'],
+num:{in:6.83,hz:144,mah:5500,w:90,g:210,ram:12,st:1024,upd:6,nc:3},
+scr:'AMOLED 1.5K, hasta 3.200 nits',res:'2772 × 1280 px',hzt:'Hasta 144 Hz',
+chip:'MediaTek Dimensity 9400+',ramt:'12 GB',sto:'256 GB / 512 GB / 1 TB',
+cm:'50 MP Light Fusion 900, OIS, Leica',cu:'12 MP',ct:'50 MP periscopio 5x',cf:'32 MP',vid:'4K a 60 fps Dolby Vision',
+bat:'5.500 mAh',ch:'90 W HyperCharge',wl:'50 W inalámbrica',
+dims:'≈210 g',mat:'Marco de aluminio',ip:'IP68',
+os:'Android 15/16 con HyperOS',updt:'Varios años de sistema y seguridad (consulta la política de Xiaomi)',conn:'5G, Wi‑Fi 7, Bluetooth, NFC, infrarrojos, USB‑C',ext:'Altavoces estéreo, huella en pantalla'},
+
+{id:'rn14pp',b:'Xiaomi',n:'Redmi Note 14 Pro+ 5G',p:449,c:'#7a5fab',cam:'circle',
+d:'Cámara de 200 MP, carga de 120 W e IP68 en un gama media muy resistente.',
+ideal:['Calidad‑precio','Carga rápida'],pros:['Carga de 120 W','IP68 y vidrio Gorilla Victus 2','Pantalla 1.5K muy brillante'],cons:['Gran angular de 8 MP','Macro de 2 MP de relleno'],
+num:{in:6.67,hz:120,mah:5110,w:120,g:205,ram:12,st:512,upd:4,nc:3},
+scr:'AMOLED 1.5K curva, Gorilla Glass Victus 2, hasta 3.000 nits',res:'2712 × 1220 px',hzt:'120 Hz',
+chip:'Snapdragon 7s Gen 3',ramt:'8 GB / 12 GB',sto:'256 GB / 512 GB',
+cm:'200 MP, f/1.65, OIS',cu:'8 MP',ct:'',cf:'20 MP',vid:'4K a 30 fps',
+bat:'5.110 mAh',ch:'120 W HyperCharge',wl:'No',
+dims:'162,5 × 74,7 × 8,75 mm · 205 g',mat:'Marco de plástico, trasera de vidrio o cuero vegano',ip:'IP68',
+os:'Android con HyperOS',updt:'Varios años de seguridad (consulta la política de Xiaomi)',conn:'5G, Wi‑Fi 6, Bluetooth 5.4, NFC, infrarrojos, USB‑C',ext:'Altavoces estéreo, macro de 2 MP'},
+
+{id:'pocof7',b:'Xiaomi',n:'POCO F7',p:449,c:'#cdd2d8',cam:'xsq',
+d:'El gama media con alma de gama alta: Snapdragon 8s Gen 4 y una batería de 6.500 mAh.',
+ideal:['Juegos','Autonomía'],pros:['Rendimiento muy alto por su precio','Batería de 6.500 mAh','IP68'],cons:['Solo dos cámaras','Gran angular de 8 MP'],
+num:{in:6.83,hz:120,mah:6500,w:90,g:216,ram:12,st:512,upd:6,nc:2},
+scr:'AMOLED 1.5K, hasta 3.200 nits',res:'2772 × 1280 px',hzt:'120 Hz',
+chip:'Snapdragon 8s Gen 4',ramt:'12 GB',sto:'256 GB / 512 GB',
+cm:'50 MP Sony IMX882, OIS',cu:'8 MP',ct:'',cf:'20 MP',vid:'4K a 60 fps',
+bat:'6.500 mAh',ch:'90 W',wl:'No (22,5 W inversa por cable)',
+dims:'163,1 × 77,9 × 7,98 mm · 215,7 g',mat:'Marco metálico',ip:'IP68',
+os:'Android 15 con HyperOS 2 (actualizable)',updt:'4 versiones de Android y 6 años de seguridad',conn:'5G, Wi‑Fi 7, Bluetooth 6.0, NFC, infrarrojos, USB‑C',ext:'Refrigeración por cámara de vapor'},
+
+{id:'px10pxl',b:'Google',n:'Pixel 10 Pro XL',p:1299,c:'#6f7e8e',cam:'pixel3',
+d:'El Pixel grande: la mejor fotografía computacional de Google, zoom 5x y carga magnética Qi2.',
+ideal:['Fotografía','Software limpio'],pros:['Fotografía excelente y sencilla','7 años de actualizaciones','Carga Qi2 magnética de 25 W'],cons:['Tensor G5 se calienta más que la competencia','Pesado: 232 g'],
+num:{in:6.8,hz:120,mah:5200,w:45,g:232,ram:16,st:1024,upd:7,nc:3},
+scr:'Super Actua LTPO OLED, hasta 3.300 nits',res:'1344 × 2992 px',hzt:'1–120 Hz adaptativa',
+chip:'Google Tensor G5 + Titan M2',ramt:'16 GB',sto:'256 GB / 512 GB / 1 TB',
+cm:'50 MP, f/1.68, OIS',cu:'48 MP, f/1.7, 123°',ct:'48 MP 5x, f/2.8, OIS; Pro Zoom hasta 100x',cf:'42 MP con autofoco',vid:'4K a 60 fps, Video Boost hasta 8K',
+bat:'5.200 mAh',ch:'45 W',wl:'Qi2.2 magnética hasta 25 W',
+dims:'≈232 g',mat:'Aluminio, Gorilla Glass Victus 2',ip:'IP68',
+os:'Android 16',updt:'7 años de sistema y seguridad',conn:'5G, Wi‑Fi 7, Bluetooth 6, UWB, USB‑C 3.2',ext:'Gemini, Camera Coach, Magic Cue'},
+
+{id:'px10p',b:'Google',n:'Pixel 10 Pro',p:1099,c:'#c9dcc6',cam:'pixel3',
+d:'Las cámaras del Pro XL en formato de 6,3″. Fotos espectaculares sin tocar ajustes.',
+ideal:['Fotografía','Compacto premium'],pros:['Mismas cámaras que el XL','Tamaño cómodo','16 GB de RAM'],cons:['Carga de solo 30 W','Tensor G5 menos potente'],
+num:{in:6.3,hz:120,mah:4870,w:30,g:207,ram:16,st:1024,upd:7,nc:3},
+scr:'Super Actua LTPO OLED, hasta 3.300 nits',res:'1280 × 2856 px (495 ppp)',hzt:'1–120 Hz adaptativa',
+chip:'Google Tensor G5 + Titan M2',ramt:'16 GB',sto:'128 GB / 256 GB / 512 GB / 1 TB',
+cm:'50 MP, f/1.68, OIS',cu:'48 MP, f/1.7, 123°',ct:'48 MP 5x, f/2.8, OIS; Pro Zoom hasta 100x',cf:'42 MP con autofoco',vid:'4K a 60 fps, Video Boost hasta 8K',
+bat:'4.870 mAh',ch:'30 W',wl:'Qi2 magnética hasta 15 W',
+dims:'≈207 g',mat:'Aluminio, Gorilla Glass Victus 2',ip:'IP68',
+os:'Android 16',updt:'7 años de sistema y seguridad',conn:'5G, Wi‑Fi 7, Bluetooth 6, UWB, USB‑C 3.2',ext:'Gemini, Camera Coach, Magic Cue'},
+
+{id:'px10',b:'Google',n:'Pixel 10',p:899,c:'#3f4b8c',cam:'pixel3',
+d:'El primer Pixel básico con teleobjetivo 5x. Android puro y siete años de actualizaciones.',
+ideal:['Software limpio','Equilibrio'],pros:['Teleobjetivo 5x en el modelo base','Carga magnética Qi2','7 años de actualizaciones'],cons:['Cámara principal de 48 MP algo inferior a la del Pro','Pantalla FHD+'],
+num:{in:6.3,hz:120,mah:4970,w:29,g:204,ram:12,st:256,upd:7,nc:3},
+scr:'Actua OLED, hasta 3.000 nits',res:'1080 × 2424 px',hzt:'60–120 Hz',
+chip:'Google Tensor G5 + Titan M2',ramt:'12 GB',sto:'128 GB / 256 GB',
+cm:'48 MP, f/1.7, OIS',cu:'13 MP, 120°',ct:'10,8 MP 5x, OIS',cf:'10,5 MP',vid:'4K a 60 fps',
+bat:'4.970 mAh',ch:'29 W',wl:'Qi2 magnética hasta 15 W',
+dims:'≈204 g',mat:'Aluminio, Gorilla Glass Victus 2',ip:'IP68',
+os:'Android 16',updt:'7 años de sistema y seguridad',conn:'5G, Wi‑Fi 6E, Bluetooth 6, USB‑C 3.2',ext:'Gemini, Camera Coach, Magic Cue'},
+
+{id:'px9a',b:'Google',n:'Pixel 9a',p:549,c:'#e7bccb',cam:'pixel2',
+d:'Las fotos de Pixel y siete años de actualizaciones por poco más de 500 €.',
+ideal:['Calidad‑precio','Larga vida'],pros:['7 años de actualizaciones','Muy buena cámara para su precio','Batería de 5.100 mAh'],cons:['Carga de 23 W','Sin teleobjetivo'],
+num:{in:6.3,hz:120,mah:5100,w:23,g:186,ram:8,st:256,upd:7,nc:2},
+scr:'Actua pOLED, hasta 2.700 nits',res:'1080 × 2424 px',hzt:'60–120 Hz',
+chip:'Google Tensor G4 + Titan M2',ramt:'8 GB',sto:'128 GB / 256 GB',
+cm:'48 MP, f/1.7, OIS',cu:'13 MP, 120°',ct:'',cf:'13 MP',vid:'4K a 60 fps',
+bat:'5.100 mAh',ch:'23 W',wl:'7,5 W',
+dims:'154,7 × 73,3 × 8,9 mm · 186 g',mat:'Aluminio, trasera de plástico mate',ip:'IP68',
+os:'Android 15 (actualizable)',updt:'7 años de sistema y seguridad',conn:'5G, Wi‑Fi 6E, Bluetooth 5.3, NFC, USB‑C',ext:'Gemini, Magic Eraser, Add Me'},
+
+{id:'op15',b:'OnePlus',n:'OnePlus 15',p:969,c:'#c7b08e',cam:'xsq',
+d:'Bestia de autonomía: 7.300 mAh, carga de 120 W y pantalla a 165 Hz para jugar.',
+ideal:['Autonomía','Juegos'],pros:['Batería gigante de 7.300 mAh','Pantalla a 165 Hz','IP68 + IP69K'],cons:['Pantalla 1.5K en lugar de QHD+','Teleobjetivo inferior a los Ultra'],
+num:{in:6.78,hz:165,mah:7300,w:120,g:211,ram:16,st:512,upd:6,nc:3},
+scr:'AMOLED LTPO 1.5K',res:'2772 × 1272 px',hzt:'Hasta 165 Hz',
+chip:'Snapdragon 8 Elite Gen 5',ramt:'12 GB / 16 GB',sto:'256 GB / 512 GB',
+cm:'50 MP, OIS',cu:'50 MP',ct:'50 MP periscopio 3,5x',cf:'32 MP',vid:'8K a 30 fps, 4K a 120 fps Dolby Vision',
+bat:'7.300 mAh silicio‑carbono',ch:'120 W SUPERVOOC',wl:'50 W AIRVOOC',
+dims:'≈211 g',mat:'Marco de aluminio',ip:'IP66 / IP68 / IP69 / IP69K',
+os:'Android 16 con OxygenOS 16',updt:'4 versiones de Android y 6 años de seguridad',conn:'5G, Wi‑Fi 7, Bluetooth, NFC, infrarrojos, USB‑C',ext:'Huella ultrasónica, Plus Key'},
+
+{id:'op13',b:'OnePlus',n:'OnePlus 13',p:1049,c:'#1f3657',cam:'circle',
+d:'Pantalla QHD+ espectacular, tres cámaras de 50 MP Hasselblad y carga de 100 W.',
+ideal:['Pantalla','Equilibrio'],pros:['Pantalla QHD+ muy brillante','Tres cámaras de 50 MP','IP68 e IP69'],cons:['Algo pesado','Snapdragon de la generación anterior'],
+num:{in:6.82,hz:120,mah:6000,w:100,g:210,ram:16,st:512,upd:6,nc:3},
+scr:'AMOLED LTPO QHD+, hasta 4.500 nits de pico',res:'3168 × 1440 px',hzt:'1–120 Hz adaptativa',
+chip:'Snapdragon 8 Elite',ramt:'12 GB / 16 GB',sto:'256 GB / 512 GB',
+cm:'50 MP Sony LYT‑808, OIS, Hasselblad',cu:'50 MP',ct:'50 MP 3x, OIS',cf:'32 MP',vid:'8K a 30 fps, 4K a 60 fps Dolby Vision',
+bat:'6.000 mAh',ch:'100 W SUPERVOOC',wl:'50 W AIRVOOC',
+dims:'162,9 × 76,5 × 8,9 mm · ≈210 g',mat:'Marco de aluminio, Ceramic Guard',ip:'IP68 / IP69',
+os:'Android 15 con OxygenOS (actualizable)',updt:'4 versiones de Android y 6 años de seguridad',conn:'5G, Wi‑Fi 7, Bluetooth 5.4, NFC, infrarrojos, USB‑C 3.2',ext:'Huella ultrasónica, alert slider'},
+
+{id:'np3',b:'Nothing',n:'Nothing Phone (3)',p:799,c:'#e9e9e6',cam:'nothing',
+d:'Diseño transparente con la matriz Glyph en la trasera y tres cámaras de 50 MP con periscopio.',
+ideal:['Diseño','Software limpio'],pros:['Diseño único con Glyph Matrix','Tres cámaras de 50 MP','5 años de Android y 7 de seguridad'],cons:['Batería normal para el tamaño','Procesador un escalón por debajo del tope'],
+num:{in:6.67,hz:120,mah:5150,w:65,g:218,ram:16,st:512,upd:7,nc:3},
+scr:'AMOLED 1.5K, hasta 4.500 nits de pico',res:'1260 × 2800 px',hzt:'30–120 Hz',
+chip:'Snapdragon 8s Gen 4',ramt:'12 GB / 16 GB',sto:'256 GB / 512 GB',
+cm:'50 MP, OIS',cu:'50 MP',ct:'50 MP periscopio 3x, OIS',cf:'50 MP',vid:'4K a 60 fps',
+bat:'5.150 mAh (Europa)',ch:'65 W',wl:'15 W, inversa 5 W',
+dims:'160,6 × 75,6 × 9 mm · 218 g',mat:'Aluminio, Gorilla Glass 7i',ip:'IP68',
+os:'Android 15 con Nothing OS (actualizable)',updt:'5 versiones de Android y 7 años de seguridad',conn:'5G, Wi‑Fi 7, Bluetooth 6, NFC, USB‑C 3.2',ext:'Glyph Matrix, Essential Key'},
+
+{id:'np3a',b:'Nothing',n:'Nothing Phone (3a)',p:329,c:'#2a2b2e',cam:'nothing',
+d:'El gama media más original: teleobjetivo 2x, luces Glyph y carga de 50 W por poco más de 300 €.',
+ideal:['Precio','Diseño'],pros:['Teleobjetivo 2x a este precio','Pantalla grande a 120 Hz','Diseño llamativo'],cons:['IP64 (solo salpicaduras)','Gran angular de 8 MP'],
+num:{in:6.77,hz:120,mah:5000,w:50,g:201,ram:12,st:256,upd:6,nc:3},
+scr:'AMOLED flexible, hasta 3.000 nits',res:'1080 × 2392 px',hzt:'30–120 Hz',
+chip:'Snapdragon 7s Gen 3',ramt:'8 GB / 12 GB',sto:'128 GB / 256 GB',
+cm:'50 MP, f/1.88, OIS',cu:'8 MP',ct:'50 MP 2x',cf:'32 MP',vid:'4K a 30 fps',
+bat:'5.000 mAh',ch:'50 W',wl:'No',
+dims:'163,5 × 77,5 × 8,35 mm · 201 g',mat:'Marco de plástico, Panda Glass',ip:'IP64',
+os:'Android 15 con Nothing OS 3 (actualizable)',updt:'3 versiones de Android y 6 años de seguridad',conn:'5G, Wi‑Fi 6, Bluetooth 5.4, NFC, USB‑C',ext:'Luces Glyph, Essential Key'},
+
+{id:'fx9p',b:'Oppo',n:'Oppo Find X9 Pro',p:1299,c:'#4a4e55',cam:'xsq',
+d:'Teleobjetivo de 200 MP Hasselblad y una batería de 7.500 mAh. Fotógrafo y maratoniano a la vez.',
+ideal:['Fotografía','Autonomía'],pros:['Batería de 7.500 mAh','Teleobjetivo de 200 MP','IP66/68/69'],cons:['Pesado: 224 g','ColorOS con muchas apps propias'],
+num:{in:6.78,hz:120,mah:7500,w:80,g:224,ram:16,st:512,upd:6,nc:3},
+scr:'AMOLED LTPO 1.5K, hasta 3.600 nits',res:'2772 × 1272 px',hzt:'1–120 Hz adaptativa',
+chip:'MediaTek Dimensity 9500',ramt:'12 GB / 16 GB',sto:'512 GB',
+cm:'50 MP (1/1,28″), OIS, Hasselblad',cu:'50 MP',ct:'200 MP periscopio 3x, OIS',cf:'50 MP',vid:'4K a 120 fps Dolby Vision',
+bat:'7.500 mAh silicio‑carbono',ch:'80 W SUPERVOOC',wl:'50 W AIRVOOC',
+dims:'≈224 g',mat:'Marco de aluminio',ip:'IP66 / IP68 / IP69',
+os:'Android 16 con ColorOS 16',updt:'5 versiones de Android y 6 años de seguridad',conn:'5G, Wi‑Fi 7, Bluetooth, NFC, infrarrojos, USB‑C',ext:'Kit teleconversor opcional, botón de captura'},
+
+{id:'razr60u',b:'Motorola',n:'Razr 60 Ultra',p:1299,c:'#8f2b2e',cam:'flip',
+d:'El plegable de concha más potente: Snapdragon 8 Elite, pantalla exterior de 4″ y acabados en madera o Alcantara.',
+ideal:['Plegable','Estilo'],pros:['Snapdragon 8 Elite','Pantallas a 165 Hz','Carga de 68 W y 30 W inalámbrica'],cons:['IP48','Menos años de actualizaciones'],
+num:{in:7.0,hz:165,mah:4700,w:68,g:199,ram:16,st:512,upd:4,nc:2},
+scr:'Interior 7,0″ pOLED LTPO, hasta 4.500 nits · Exterior 4,0″ pOLED',res:'Interior 1224 × 2992 px · Exterior 1080 × 1272 px',hzt:'Hasta 165 Hz en ambas',
+chip:'Snapdragon 8 Elite',ramt:'16 GB',sto:'512 GB',
+cm:'50 MP, f/1.8, OIS',cu:'50 MP con macro',ct:'',cf:'50 MP',vid:'4K a 60 fps Dolby Vision',
+bat:'4.700 mAh',ch:'68 W TurboPower',wl:'30 W, inversa 5 W',
+dims:'Cerrado 15,7 mm · abierto 7,2 mm · 199 g',mat:'Aluminio, trasera de madera, Alcantara o cuero vegano',ip:'IP48',
+os:'Android 15 (actualizable)',updt:'Consulta la política de Motorola (menor que Samsung o Google)',conn:'5G, Wi‑Fi 7, Bluetooth 5.4, NFC, USB‑C',ext:'moto ai, gestos Moto'},
+
+{id:'ip16',b:'Apple',n:'iPhone 16',p:959,c:'#5d7fa8',cam:'adual',
+d:'La generación anterior, aún muy vigente: chip A18, Control de Cámara y Apple Intelligence.',
+ideal:['Precio','Primer iPhone'],pros:['Suele encontrarse rebajado','Chip A18 muy capaz','Control de Cámara y botón de Acción'],cons:['Pantalla a 60 Hz','Gran angular de 12 MP'],
+num:{in:6.1,hz:60,mah:3561,w:20,g:170,ram:8,st:512,upd:6,nc:2},
+scr:'Super Retina XDR OLED, Dynamic Island, hasta 2.000 nits',res:'2556 × 1179 px',hzt:'60 Hz',
+chip:'Apple A18 (CPU 6 núcleos, GPU 5 núcleos)',ramt:'8 GB',sto:'128 GB / 256 GB / 512 GB',
+cm:'48 MP Fusion, f/1.6, OIS por desplazamiento del sensor; 2x de calidad óptica',cu:'12 MP, f/2.2, con macro',ct:'',cf:'12 MP con enfoque automático',vid:'4K a 60 fps Dolby Vision, vídeo espacial',
+bat:'≈3.561 mAh (dato de terceros) · hasta 22 h de vídeo',ch:'Carga rápida: 50 % en 30 min (adaptador de 20 W o más)',wl:'MagSafe hasta 25 W, Qi2',
+dims:'147,6 × 71,6 × 7,8 mm',mat:'Aluminio, Ceramic Shield',ip:'IP68 (6 m, 30 min)',
+os:'iOS 18 (actualizable a iOS 26)',updt:'Sin plazo oficial; Apple suele dar 6–7 años',conn:'5G, Wi‑Fi 7, Bluetooth 5.3, USB‑C 2',ext:'Face ID, Dynamic Island, Control de Cámara, botón de Acción'},
+
+{id:'s25e',b:'Samsung',n:'Galaxy S25 Edge',p:1269,c:'#b7c3cf',cam:'sam2',
+d:'Solo 5,8 mm y 163 g con pantalla de 6,7″ y cámara de 200 MP. Elegancia por encima de todo.',
+ideal:['Diseño y ligereza'],pros:['Increíblemente fino','Cámara principal de 200 MP','Marco de titanio'],cons:['Batería de 3.900 mAh','Sin teleobjetivo','Carga de 25 W'],
+num:{in:6.7,hz:120,mah:3900,w:25,g:163,ram:12,st:512,upd:7,nc:2},
+scr:'Dynamic AMOLED 2X, Gorilla Glass Ceramic 2',res:'3120 × 1440 px (QHD+)',hzt:'1–120 Hz adaptativa',
+chip:'Snapdragon 8 Elite for Galaxy',ramt:'12 GB',sto:'256 GB / 512 GB',
+cm:'200 MP, f/1.7, OIS',cu:'12 MP con autofoco (macro)',ct:'',cf:'12 MP',vid:'8K a 30 fps, 4K a 60 fps',
+bat:'3.900 mAh',ch:'25 W',wl:'15 W',
+dims:'158,2 × 75,6 × 5,8 mm · 163 g',mat:'Marco de titanio, Gorilla Glass Ceramic 2',ip:'IP68',
+os:'Android 15 con One UI 7 (actualizable)',updt:'7 años de sistema y seguridad',conn:'5G, Wi‑Fi 7, Bluetooth 5.4, USB‑C 3.2',ext:'Galaxy AI, lector de huellas ultrasónico'},
+
+{id:'s25fe',b:'Samsung',n:'Galaxy S25 FE',p:759,c:'#2f4a73',cam:'sam3',
+d:'La experiencia Galaxy S con teleobjetivo 3x y 7 años de actualizaciones por bastante menos.',
+ideal:['Calidad‑precio','Larga vida'],pros:['Teleobjetivo 3x','7 años de actualizaciones','Carga a 45 W'],cons:['Exynos 2400 se calienta algo','Marcos más gruesos'],
+num:{in:6.7,hz:120,mah:4900,w:45,g:190,ram:8,st:512,upd:7,nc:3},
+scr:'Dynamic AMOLED 2X, Gorilla Glass Victus+',res:'2340 × 1080 px (FHD+)',hzt:'Hasta 120 Hz',
+chip:'Samsung Exynos 2400',ramt:'8 GB',sto:'128 GB / 256 GB / 512 GB',
+cm:'50 MP, f/1.8, OIS',cu:'12 MP, 123°',ct:'8 MP 3x, OIS',cf:'12 MP',vid:'8K a 30 fps, 4K a 60 fps',
+bat:'4.900 mAh',ch:'45 W',wl:'Sí, e inversa',
+dims:'161,3 × 76,6 × 7,4 mm · 190 g',mat:'Armor Aluminium, Gorilla Glass Victus+',ip:'IP68',
+os:'Android 16 con One UI 8',updt:'7 años de sistema y seguridad',conn:'5G, Wi‑Fi 6E, Bluetooth 5.4, NFC, USB‑C',ext:'Galaxy AI, cámara de vapor'},
+
+{id:'a26',b:'Samsung',n:'Galaxy A26 5G',p:299,c:'#e9e6e1',cam:'sam3',
+d:'El Samsung más asequible con IP67 y seis años de actualizaciones. Ideal como primer móvil.',
+ideal:['Precio','Larga vida'],pros:['6 años de actualizaciones','IP67 a este precio','Pantalla AMOLED a 120 Hz'],cons:['Rendimiento modesto','Carga de 25 W'],
+num:{in:6.7,hz:120,mah:5000,w:25,g:200,ram:8,st:256,upd:6,nc:3},
+scr:'Super AMOLED, Gorilla Glass Victus+',res:'2340 × 1080 px (FHD+)',hzt:'120 Hz',
+chip:'Samsung Exynos 1380',ramt:'6 GB / 8 GB',sto:'128 GB / 256 GB (ampliable con microSD)',
+cm:'50 MP, f/1.8, OIS',cu:'8 MP',ct:'',cf:'13 MP',vid:'4K a 30 fps',
+bat:'5.000 mAh',ch:'25 W',wl:'No',
+dims:'164 × 77,5 × 7,7 mm · 200 g',mat:'Marco de plástico, trasera de vidrio',ip:'IP67',
+os:'Android 15 con One UI 7 (actualizable)',updt:'6 años de sistema y seguridad',conn:'5G, Wi‑Fi 5, Bluetooth 5.3, NFC, USB‑C',ext:'Macro de 2 MP, ranura microSD'},
+
+{id:'x15u',b:'Xiaomi',n:'Xiaomi 15 Ultra',p:1499,c:'#d9d6cf',cam:'circle',
+d:'Cuatro cámaras Leica con sensor de 1″ y periscopio de 200 MP. Si lo encuentras rebajado, es un chollo fotográfico.',
+ideal:['Fotografía','Zoom'],pros:['Sensor de 1″','Dos teleobjetivos (3x y 4,3x)','Pantalla QHD+'],cons:['Pesado: 226 g','Módulo de cámara muy grande'],
+num:{in:6.73,hz:120,mah:5410,w:90,g:226,ram:16,st:1024,upd:6,nc:4},
+scr:'AMOLED LTPO WQHD+, hasta 3.200 nits',res:'3200 × 1440 px',hzt:'1–120 Hz adaptativa',
+chip:'Snapdragon 8 Elite',ramt:'16 GB',sto:'512 GB / 1 TB',
+cm:'50 MP Sony LYT‑900 de 1″, f/1.63, OIS, Leica',cu:'50 MP, 115°',ct:'50 MP 3x (70 mm) + 200 MP periscopio 4,3x (100 mm)',cf:'32 MP',vid:'8K a 30 fps, 4K a 120 fps Dolby Vision',
+bat:'5.410 mAh (versión global)',ch:'90 W HyperCharge',wl:'80 W inalámbrica',
+dims:'161,3 × 75,3 × 9,35 mm · 226 g',mat:'Aluminio, trasera de cuero vegano o fibra de vidrio',ip:'IP68',
+os:'Android 15 con HyperOS 2 (actualizable)',updt:'Varios años de sistema y seguridad (consulta la política de Xiaomi)',conn:'5G, Wi‑Fi 7, Bluetooth 6, NFC, infrarrojos, USB‑C 3.2',ext:'Kit fotográfico opcional'},
+
+{id:'x15t',b:'Xiaomi',n:'Xiaomi 15T',p:649,c:'#d6c3a5',cam:'xsq',
+d:'Cámaras Leica con teleobjetivo 2x y batería de 5.500 mAh en un gama media‑alta muy equilibrado.',
+ideal:['Calidad‑precio','Equilibrio'],pros:['Teleobjetivo de 50 MP','Batería de 5.500 mAh','IP68'],cons:['Sin carga inalámbrica','Gran angular de 12 MP'],
+num:{in:6.83,hz:120,mah:5500,w:67,g:194,ram:12,st:512,upd:6,nc:3},
+scr:'AMOLED 1.5K, hasta 3.200 nits',res:'2772 × 1280 px',hzt:'120 Hz',
+chip:'MediaTek Dimensity 8400‑Ultra',ramt:'12 GB',sto:'256 GB / 512 GB',
+cm:'50 MP Light Fusion 800, OIS, Leica',cu:'12 MP',ct:'50 MP 2x (46 mm)',cf:'32 MP',vid:'4K a 30 fps',
+bat:'5.500 mAh',ch:'67 W HyperCharge',wl:'No',
+dims:'≈194 g',mat:'Marco de aluminio',ip:'IP68',
+os:'Android 15/16 con HyperOS',updt:'Varios años de sistema y seguridad (consulta la política de Xiaomi)',conn:'5G, Wi‑Fi 6E, Bluetooth, NFC, infrarrojos, USB‑C',ext:'Altavoces estéreo'},
+
+{id:'rn14p',b:'Xiaomi',n:'Redmi Note 14 Pro 5G',p:349,c:'#2c2f36',cam:'xsq',
+d:'Cámara de 200 MP con estabilizador, pantalla 1.5K e IP68 por unos 350 €.',
+ideal:['Precio','Pantalla'],pros:['Pantalla 1.5K muy buena','IP68','200 MP con OIS'],cons:['Carga de 45 W','Gran angular flojo'],
+num:{in:6.67,hz:120,mah:5110,w:45,g:190,ram:12,st:512,upd:4,nc:3},
+scr:'AMOLED 1.5K, Gorilla Glass Victus 2, hasta 3.000 nits',res:'2712 × 1220 px',hzt:'120 Hz',
+chip:'MediaTek Dimensity 7300‑Ultra',ramt:'8 GB / 12 GB',sto:'256 GB / 512 GB',
+cm:'200 MP, OIS',cu:'8 MP',ct:'',cf:'20 MP',vid:'4K a 30 fps',
+bat:'5.110 mAh',ch:'45 W',wl:'No',
+dims:'≈190 g',mat:'Marco de plástico, trasera de vidrio',ip:'IP68',
+os:'Android con HyperOS',updt:'Varios años de seguridad (consulta la política de Xiaomi)',conn:'5G, Wi‑Fi 6, Bluetooth 5.4, NFC, infrarrojos, USB‑C',ext:'Macro de 2 MP, altavoces estéreo'},
+
+{id:'pocox7p',b:'Xiaomi',n:'POCO X7 Pro',p:369,c:'#e8c547',cam:'adual',
+d:'El rey del rendimiento por menos de 400 €: Dimensity 8400‑Ultra y 6.000 mAh.',
+ideal:['Juegos','Precio'],pros:['Rendimiento muy alto para su precio','Batería de 6.000 mAh','Carga de 90 W'],cons:['Solo dos cámaras útiles','Gran angular de 8 MP'],
+num:{in:6.67,hz:120,mah:6000,w:90,g:195,ram:12,st:512,upd:6,nc:2},
+scr:'AMOLED 1.5K, hasta 3.200 nits',res:'2712 × 1220 px',hzt:'120 Hz',
+chip:'MediaTek Dimensity 8400‑Ultra',ramt:'8 GB / 12 GB',sto:'256 GB / 512 GB',
+cm:'50 MP Light Fusion 600, OIS',cu:'8 MP',ct:'',cf:'20 MP',vid:'4K a 60 fps',
+bat:'6.000 mAh',ch:'90 W HyperCharge',wl:'No',
+dims:'≈195 g',mat:'Marco de plástico',ip:'IP68',
+os:'Android 15 con HyperOS 2 (actualizable)',updt:'Varios años de sistema y seguridad (consulta la política de Xiaomi)',conn:'5G, Wi‑Fi 6, Bluetooth, NFC, infrarrojos, USB‑C',ext:'Altavoces estéreo'},
+
+{id:'pocof7u',b:'Xiaomi',n:'POCO F7 Ultra',p:749,c:'#1d1e22',cam:'xsq',
+d:'Gama alta de verdad a precio POCO: Snapdragon 8 Elite, pantalla 2K y carga inalámbrica de 50 W.',
+ideal:['Juegos','Calidad‑precio'],pros:['Snapdragon 8 Elite','Pantalla 2K','Carga de 120 W'],cons:['Batería de 5.300 mAh','Teleobjetivo de solo 2,5x'],
+num:{in:6.67,hz:120,mah:5300,w:120,g:212,ram:16,st:512,upd:6,nc:3},
+scr:'AMOLED WQHD+, hasta 3.200 nits',res:'3200 × 1440 px',hzt:'120 Hz',
+chip:'Snapdragon 8 Elite',ramt:'12 GB / 16 GB',sto:'256 GB / 512 GB',
+cm:'50 MP Light Fusion 800, OIS',cu:'32 MP',ct:'50 MP 2,5x, OIS',cf:'32 MP',vid:'8K a 24 fps, 4K a 60 fps',
+bat:'5.300 mAh',ch:'120 W HyperCharge',wl:'50 W inalámbrica',
+dims:'160,3 × 75 × 8,4 mm · 212 g',mat:'Marco de aluminio',ip:'IP68',
+os:'Android 15 con HyperOS 2 (actualizable)',updt:'4 versiones de Android y 6 años de seguridad',conn:'5G, Wi‑Fi 7, Bluetooth, NFC, infrarrojos, USB‑C 3.2',ext:'Chip gráfico dedicado VisionBoost D7'},
+
+{id:'px10pf',b:'Google',n:'Pixel 10 Pro Fold',p:1899,c:'#6f7e8e',cam:'fold',
+d:'El primer plegable con IP68: pantalla interior de 8″, carga magnética y la cámara de Google.',
+ideal:['Plegable','Productividad'],pros:['IP68 en un plegable','Pantalla interior de 8″','7 años de actualizaciones'],cons:['Pesado: 258 g','Cámaras inferiores al Pixel 10 Pro'],
+num:{in:8.0,hz:120,mah:5015,w:30,g:258,ram:16,st:1024,upd:7,nc:3},
+scr:'Interior 8,0″ Super Actua Flex OLED · Exterior 6,4″ Actua OLED',res:'Interior 2076 × 2152 px · Exterior 1080 × 2364 px',hzt:'Hasta 120 Hz en ambas',
+chip:'Google Tensor G5 + Titan M2',ramt:'16 GB',sto:'256 GB / 512 GB / 1 TB',
+cm:'48 MP, f/1.7, OIS',cu:'10,5 MP, 127°',ct:'10,8 MP 5x, OIS',cf:'10 MP exterior + 10 MP interior',vid:'4K a 60 fps',
+bat:'5.015 mAh',ch:'30 W',wl:'Qi2 magnética hasta 15 W',
+dims:'≈258 g',mat:'Aluminio, Gorilla Glass Victus 2',ip:'IP68',
+os:'Android 16',updt:'7 años de sistema y seguridad',conn:'5G, Wi‑Fi 7, Bluetooth 6, UWB, USB‑C 3.2',ext:'Gemini, modo mesa, bisagra sin engranajes'},
+
+{id:'op13r',b:'OnePlus',n:'OnePlus 13R',p:699,c:'#9aa7b4',cam:'circle',
+d:'Batería de 6.000 mAh, teleobjetivo 2x y Snapdragon 8 Gen 3 por bastante menos que un buque insignia.',
+ideal:['Autonomía','Calidad‑precio'],pros:['Batería de 6.000 mAh','Teleobjetivo de 50 MP','Carga de 80 W'],cons:['Sin carga inalámbrica','IP65'],
+num:{in:6.78,hz:120,mah:6000,w:80,g:206,ram:16,st:512,upd:6,nc:3},
+scr:'AMOLED LTPO 1.5K, hasta 4.500 nits de pico',res:'2780 × 1264 px',hzt:'1–120 Hz adaptativa',
+chip:'Snapdragon 8 Gen 3',ramt:'12 GB / 16 GB',sto:'256 GB / 512 GB',
+cm:'50 MP Sony LYT‑700, OIS',cu:'8 MP',ct:'50 MP 2x',cf:'16 MP',vid:'4K a 60 fps',
+bat:'6.000 mAh',ch:'80 W SUPERVOOC',wl:'No',
+dims:'161,7 × 75,8 × 8 mm · 206 g',mat:'Marco de aluminio, Gorilla Glass 7i',ip:'IP65',
+os:'Android 15 con OxygenOS 15 (actualizable)',updt:'4 versiones de Android y 6 años de seguridad',conn:'5G, Wi‑Fi 7, Bluetooth 5.4, NFC, infrarrojos, USB‑C',ext:'Alert slider'},
+
+{id:'nord5',b:'OnePlus',n:'OnePlus Nord 5',p:449,c:'#8fb6c9',cam:'adual',
+d:'Pantalla a 144 Hz, batería de 6.800 mAh y selfie de 50 MP en un gama media muy rápido.',
+ideal:['Autonomía','Juegos'],pros:['Batería enorme','Pantalla a 144 Hz','Snapdragon 8s Gen 3'],cons:['Sin teleobjetivo','IP65'],
+num:{in:6.83,hz:144,mah:6800,w:80,g:211,ram:12,st:512,upd:6,nc:2},
+scr:'AMOLED 1.5K',res:'2800 × 1272 px',hzt:'Hasta 144 Hz',
+chip:'Snapdragon 8s Gen 3',ramt:'8 GB / 12 GB',sto:'256 GB / 512 GB',
+cm:'50 MP Sony LYT‑700, OIS',cu:'8 MP',ct:'',cf:'50 MP con autofoco',vid:'4K a 60 fps',
+bat:'6.800 mAh',ch:'80 W SUPERVOOC',wl:'No',
+dims:'≈211 g',mat:'Marco de plástico',ip:'IP65',
+os:'Android 15 con OxygenOS 15 (actualizable)',updt:'4 versiones de Android y 6 años de seguridad',conn:'5G, Wi‑Fi 7, Bluetooth, NFC, USB‑C',ext:'Plus Key'},
+
+{id:'np3ap',b:'Nothing',n:'Nothing Phone (3a) Pro',p:479,c:'#bfc1c3',cam:'nothing',
+d:'Teleobjetivo periscópico 3x de 50 MP por menos de 500 €, con el diseño Glyph de Nothing.',
+ideal:['Zoom','Diseño'],pros:['Periscopio 3x a precio de gama media','Selfie de 50 MP','Diseño único'],cons:['IP64','Gran angular de 8 MP'],
+num:{in:6.77,hz:120,mah:5000,w:50,g:211,ram:12,st:256,upd:6,nc:3},
+scr:'AMOLED flexible, hasta 3.000 nits',res:'1080 × 2392 px',hzt:'30–120 Hz',
+chip:'Snapdragon 7s Gen 3',ramt:'8 GB / 12 GB',sto:'256 GB',
+cm:'50 MP, OIS',cu:'8 MP',ct:'50 MP periscopio 3x, OIS',cf:'50 MP',vid:'4K a 30 fps',
+bat:'5.000 mAh',ch:'50 W',wl:'No',
+dims:'163,5 × 77,5 × 9,1 mm · 211 g',mat:'Marco metálico, Gorilla Glass 7i',ip:'IP64',
+os:'Android 15 con Nothing OS 3 (actualizable)',updt:'3 versiones de Android y 6 años de seguridad',conn:'5G, Wi‑Fi 6, Bluetooth 5.4, NFC, USB‑C',ext:'Luces Glyph, Essential Key'},
+
+{id:'cmf2p',b:'Nothing',n:'CMF Phone 2 Pro',p:279,c:'#f08a3a',cam:'xsq',
+d:'Ligero, original y con teleobjetivo 2x. Mucho móvil por menos de 300 €.',
+ideal:['Precio','Diseño'],pros:['Muy ligero: 185 g','Teleobjetivo 2x','Accesorios intercambiables'],cons:['IP54','Carga de 33 W'],
+num:{in:6.77,hz:120,mah:5000,w:33,g:185,ram:8,st:256,upd:6,nc:3},
+scr:'AMOLED, hasta 3.000 nits',res:'1080 × 2392 px',hzt:'120 Hz',
+chip:'MediaTek Dimensity 7300 Pro',ramt:'8 GB',sto:'128 GB / 256 GB (ampliable con microSD)',
+cm:'50 MP, f/1.88',cu:'8 MP',ct:'50 MP 2x',cf:'16 MP',vid:'4K a 30 fps',
+bat:'5.000 mAh',ch:'33 W',wl:'No',
+dims:'164 × 78 × 7,8 mm · 185 g',mat:'Plástico, trasera intercambiable',ip:'IP54',
+os:'Android 15 con Nothing OS 3.2 (actualizable)',updt:'3 versiones de Android y 6 años de seguridad',conn:'5G, Wi‑Fi 6, Bluetooth 5.3, NFC, USB‑C',ext:'Ranura microSD, accesorios magnéticos'},
+
+{id:'edge60p',b:'Motorola',n:'Motorola Edge 60 Pro',p:599,c:'#2f5d8a',cam:'xsq',
+d:'Pantalla curva, triple cámara con zoom 3x, 6.000 mAh y resistencia militar.',
+ideal:['Resistencia','Equilibrio'],pros:['IP68, IP69 y MIL‑STD‑810H','Teleobjetivo 3x','Batería de 6.000 mAh'],cons:['Pantalla curva no gusta a todos','Menos años de soporte'],
+num:{in:6.7,hz:120,mah:6000,w:90,g:186,ram:12,st:512,upd:4,nc:3},
+scr:'pOLED curva 1.5K, hasta 4.500 nits',res:'2712 × 1220 px',hzt:'120 Hz',
+chip:'MediaTek Dimensity 8350 Extreme',ramt:'12 GB',sto:'512 GB',
+cm:'50 MP Sony LYT‑700C, OIS',cu:'50 MP con macro',ct:'10 MP 3x, OIS',cf:'50 MP',vid:'4K a 30 fps',
+bat:'6.000 mAh',ch:'90 W TurboPower',wl:'15 W',
+dims:'≈186 g',mat:'Aluminio, trasera de cuero vegano, Gorilla Glass 7i',ip:'IP68 / IP69 + MIL‑STD‑810H',
+os:'Android 15 (actualizable)',updt:'Consulta la política de Motorola (menor que Samsung o Google)',conn:'5G, Wi‑Fi 6E, Bluetooth 5.4, NFC, USB‑C',ext:'moto ai, colores Pantone'},
+
+{id:'magic7p',b:'Honor',n:'Honor Magic7 Pro',p:1299,c:'#6f7a6a',cam:'xsq',
+d:'Periscopio de 200 MP, reconocimiento facial 3D y una pantalla espectacular.',
+ideal:['Fotografía','Zoom'],pros:['Teleobjetivo de 200 MP','Desbloqueo facial 3D seguro','Carga de 100 W y 80 W inalámbrica'],cons:['Pesado: 223 g','MagicOS con apps propias'],
+num:{in:6.8,hz:120,mah:5270,w:100,g:223,ram:12,st:512,upd:7,nc:3},
+scr:'OLED LTPO, hasta 5.000 nits de pico',res:'2800 × 1280 px',hzt:'1–120 Hz adaptativa',
+chip:'Snapdragon 8 Elite',ramt:'12 GB',sto:'512 GB',
+cm:'50 MP, f/1.4–f/2.0 variable, OIS',cu:'50 MP',ct:'200 MP periscopio 3x, OIS',cf:'50 MP + sensor de profundidad 3D',vid:'4K a 60 fps',
+bat:'5.270 mAh silicio‑carbono (Europa)',ch:'100 W SuperCharge',wl:'80 W inalámbrica',
+dims:'162,7 × 77,1 × 8,8 mm · 223 g',mat:'Aluminio, NanoCrystal Shield',ip:'IP68 / IP69',
+os:'Android 15 con MagicOS 9 (actualizable)',updt:'7 años de sistema y seguridad',conn:'5G, Wi‑Fi 7, Bluetooth 5.4, NFC, infrarrojos, USB‑C 3.2',ext:'Desbloqueo facial 3D, botón de IA'},
+
+{id:'honor400',b:'Honor',n:'Honor 400',p:499,c:'#d9d2c4',cam:'adual',
+d:'Cámara de 200 MP con estabilizador y selfie de 50 MP, en un cuerpo fino y ligero.',
+ideal:['Selfies','Diseño'],pros:['200 MP con OIS','Ligero: 184 g','Pantalla muy brillante'],cons:['Sin teleobjetivo','IP65'],
+num:{in:6.55,hz:120,mah:5300,w:66,g:184,ram:12,st:512,upd:6,nc:2},
+scr:'AMOLED 1.5K, hasta 5.000 nits de pico',res:'2736 × 1264 px',hzt:'120 Hz',
+chip:'Snapdragon 7 Gen 3',ramt:'8 GB / 12 GB',sto:'256 GB / 512 GB',
+cm:'200 MP, f/1.9, OIS',cu:'12 MP',ct:'',cf:'50 MP',vid:'4K a 30 fps',
+bat:'5.300 mAh silicio‑carbono (Europa)',ch:'66 W SuperCharge',wl:'No',
+dims:'156,5 × 74,6 × 7,3 mm · 184 g',mat:'Marco de plástico, trasera de vidrio',ip:'IP65',
+os:'Android 15 con MagicOS 9 (actualizable)',updt:'6 años de sistema y seguridad',conn:'5G, Wi‑Fi 6, Bluetooth 5.3, NFC, infrarrojos, USB‑C',ext:'Funciones de IA de Honor'}
+];
+
+/* FOTOS REALES: añade aquí la ruta de cada foto (archivo subido a la web o URL de tu hosting).
+   Ejemplo: ip17pm:'img/ip17pm.jpg'. Los móviles sin foto se muestran ilustrados. */
+const FOTOS={};
+
+const BR=[...new Set(P.map(p=>p.b))];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('es-ES');
+const eur=v=>nf.format(v)+' €';
+const byId=id=>P.find(p=>p.id===id);
+const amz=p=>'https://www.amazon.es/s?k='+encodeURIComponent(p.n)+'&tag='+encodeURIComponent(TAG);
+let uid=0;
+
+/* Ilustración del teléfono */
+function shade(h,f){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=f<0?0:255,a=Math.abs(f);r=Math.round(r+(t-r)*a);g=Math.round(g+(t-g)*a);b=Math.round(b+(t-b)*a);return '#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)}
+function lens(x,y,r){return `<circle cx="${x}" cy="${y}" r="${r+2.5}" fill="#0c0d10" opacity=".55"/><circle cx="${x}" cy="${y}" r="${r}" fill="#15171c"/><circle cx="${x}" cy="${y}" r="${r*.62}" fill="#232a3a"/><circle cx="${x}" cy="${y}" r="${r*.3}" fill="#0a0c12"/><circle cx="${x-r*.32}" cy="${y-r*.32}" r="${r*.16}" fill="#fff" opacity=".7"/>`}
+function ph(p){
+  const k=uid++,g='g'+k,c=p.c,dk=shade(c,-.28),lt=shade(c,.3),md=shade(c,-.14);
+  let body='',cam='';
+  const defs=`<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${lt}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${dk}"/></linearGradient><linearGradient id="s${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3b2b"/><stop offset=".5" stop-color="#14805a"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient></defs>`;
+  const shadow='<ellipse cx="80" cy="234" rx="52" ry="5" fill="#000" opacity=".18"/>';
+  if(p.cam==='fold'){
+    body=`<rect x="8" y="22" width="144" height="200" rx="16" fill="${dk}"/><rect x="12" y="26" width="136" height="192" rx="12" fill="url(#s${g})"/><rect x="79" y="26" width="2" height="192" fill="#fff" opacity=".18"/><circle cx="118" cy="38" r="3" fill="#0a0c12"/><path d="M12 150 Q50 120 80 140 T148 128 V218 H12Z" fill="#0b9a62" opacity=".55"/><rect x="8" y="22" width="144" height="200" rx="16" fill="none" stroke="${lt}" stroke-width="2" opacity=".7"/>`;
+    return `<svg viewBox="0 0 160 240" role="img" aria-label="Ilustración del ${esc(p.n)}">${defs}${shadow}${body}</svg>`;
+  }
+  if(p.cam==='flip'){
+    body=`<rect x="38" y="6" width="84" height="224" rx="18" fill="${dk}"/><rect x="42" y="10" width="76" height="216" rx="14" fill="url(#s${g})"/><rect x="38" y="116" width="84" height="5" fill="${c}"/><rect x="38" y="116" width="84" height="1.5" fill="${lt}"/><circle cx="80" cy="22" r="3" fill="#0a0c12"/><path d="M42 170 Q62 150 80 162 T118 156 V226 H42Z" fill="#0b9a62" opacity=".55"/><rect x="38" y="6" width="84" height="224" rx="18" fill="none" stroke="${lt}" stroke-width="2" opacity=".7"/>`;
+    return `<svg viewBox="0 0 160 240" role="img" aria-label="Ilustración del ${esc(p.n)}">${defs}${shadow}${body}</svg>`;
+  }
+  body=`<rect x="27" y="8" width="106" height="222" rx="22" fill="url(#${g})"/><rect x="28.5" y="9.5" width="103" height="219" rx="20.5" fill="none" stroke="${lt}" stroke-width="1.6" opacity=".8"/><path d="M27 150 L133 60 V230 H27Z" fill="#000" opacity=".06"/>`;
+  switch(p.cam){
+    case 'apro':cam=`<rect x="31" y="12" width="98" height="66" rx="18" fill="${md}"/><rect x="31" y="12" width="98" height="66" rx="18" fill="none" stroke="${lt}" stroke-width="1.2" opacity=".7"/>${lens(52,31,11)}${lens(52,59,11)}${lens(76,45,11)}<circle cx="110" cy="30" r="4.5" fill="#f3efe0"/><circle cx="110" cy="58" r="3" fill="#0c0d10"/>`;break;
+    case 'air':cam=`<rect x="31" y="16" width="98" height="32" rx="16" fill="${md}"/>${lens(50,32,10)}<circle cx="74" cy="32" r="3.5" fill="#f3efe0"/><circle cx="88" cy="32" r="2" fill="#0c0d10"/>`;break;
+    case 'adual':cam=`<rect x="35" y="16" width="32" height="62" rx="16" fill="${md}"/>${lens(51,32,10)}${lens(51,62,10)}<circle cx="78" cy="30" r="3.5" fill="#f3efe0"/>`;break;
+    case 'single':cam=`<rect x="35" y="16" width="34" height="34" rx="10" fill="${md}"/>${lens(52,33,10)}<circle cx="78" cy="24" r="3" fill="#f3efe0"/>`;break;
+    case 'sam2':cam=`${lens(48,30,10)}${lens(48,56,10)}<circle cx="70" cy="30" r="3.5" fill="#f3efe0"/>`;break;
+    case 'sam3':cam=`${lens(48,30,10)}${lens(48,56,10)}${lens(48,82,10)}<circle cx="70" cy="30" r="3.5" fill="#f3efe0"/>`;break;
+    case 'sam4':cam=`<rect x="34" y="16" width="30" height="92" rx="15" fill="${md}" opacity=".6"/>${lens(49,30,10)}${lens(49,56,10)}${lens(49,82,10)}${lens(74,42,8)}<circle cx="74" cy="64" r="3.5" fill="#f3efe0"/>`;break;
+    case 'pixel3':cam=`<rect x="27" y="40" width="106" height="34" fill="${md}"/><rect x="34" y="45" width="78" height="24" rx="12" fill="#111318"/>${lens(48,57,8)}${lens(70,57,8)}${lens(92,57,8)}<circle cx="120" cy="57" r="3" fill="#f3efe0"/>`;break;
+    case 'pixel2':cam=`<rect x="36" y="44" width="56" height="26" rx="13" fill="#111318"/>${lens(52,57,8)}${lens(76,57,8)}<circle cx="102" cy="57" r="3" fill="#f3efe0"/>`;break;
+    case 'xsq':cam=`<rect x="33" y="14" width="66" height="66" rx="18" fill="${md}"/><rect x="33" y="14" width="66" height="66" rx="18" fill="none" stroke="${lt}" stroke-width="1.2" opacity=".7"/>${lens(52,33,10)}${lens(80,33,10)}${lens(52,61,10)}<circle cx="80" cy="61" r="4" fill="#f3efe0"/>`;break;
+    case 'circle':cam=`<circle cx="80" cy="56" r="40" fill="${md}"/><circle cx="80" cy="56" r="40" fill="none" stroke="${lt}" stroke-width="2" opacity=".75"/><circle cx="80" cy="56" r="34" fill="none" stroke="#000" stroke-width="1" opacity=".2"/>${lens(66,42,10)}${lens(94,42,10)}${lens(66,70,10)}${lens(94,70,7)}`;break;
+    case 'nothing':cam=`<rect x="36" y="100" width="88" height="88" rx="10" fill="#000" opacity=".08"/>${[0,1,2,3,4,5].map(i=>[0,1,2,3,4,5].map(j=>(i+j)%2?`<circle cx="${50+i*12}" cy="${114+j*12}" r="2.4" fill="#fff" opacity=".55"/>`:'').join('')).join('')}${lens(100,28,9)}${lens(76,48,9)}${lens(106,58,7)}<circle cx="84" cy="24" r="3" fill="#f3efe0"/>`;break;
+  }
+  return `<svg viewBox="0 0 160 240" role="img" aria-label="Ilustración del ${esc(p.n)}">${defs}${shadow}${body}${cam}</svg>`;
+}
+const pic=p=>FOTOS[p.id]?`<img class="photo" src="${esc(FOTOS[p.id])}" alt="Foto del ${esc(p.n)}" data-id="${p.id}" loading="lazy">`:ph(p);
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.dataset.id){t.outerHTML=ph(byId(t.dataset.id))}},true);
+const mah=p=>nf.format(p.num.mah)+' mAh'+(p.b==='Apple'?' aprox.':'');
+
+/* Portada */
+['ip17pm','s26u','px10p'].forEach((id,i)=>{document.querySelectorAll('#stage .hp')[i].innerHTML=pic(byId(id))});
+$('#stN').textContent=P.length;$('#stB').textContent=BR.length;
+
+/* Catálogo */
+const st={b:'Todas',q:'',pr:'all',so:'rec',ex:null};
+$('#brands').innerHTML=['Todas',...BR].map(b=>`<button class="chip" type="button" data-b="${esc(b)}" aria-pressed="${b==='Todas'}">${esc(b)}</button>`).join('');
+function list(){
+  let L=P.filter(p=>(st.b==='Todas'||p.b===st.b));
+  const q=st.q.trim().toLowerCase();
+  if(q)L=L.filter(p=>(p.n+' '+p.b+' '+p.chip+' '+p.ideal.join(' ')).toLowerCase().includes(q));
+  if(st.pr!=='all'){const[a,b]=st.pr.split('-').map(Number);L=L.filter(p=>p.p>=a&&p.p<=b)}
+  if(st.ex==='cam')L=L.filter(p=>p.ideal.some(t=>/Fotograf|Zoom/.test(t)));
+  if(st.ex==='fold')L=L.filter(p=>p.cam==='fold'||p.cam==='flip');
+  const s={pa:(a,b)=>a.p-b.p,pd:(a,b)=>b.p-a.p,bat:(a,b)=>b.num.mah-a.num.mah,lig:(a,b)=>a.num.g-b.num.g,chg:(a,b)=>b.num.w-a.num.w}[st.so];
+  if(s)L=[...L].sort(s);
+  return L;
+}
+function renderGrid(){
+  const L=list();
+  $('#count').textContent=L.length===1?'1 teléfono':L.length+' teléfonos';
+  $('#grid').innerHTML=L.length?L.map(p=>`<article class="card">
+    <div class="pic">${pic(p)}<span class="brand">${esc(p.b)}</span><span class="price">${eur(p.p)}</span></div>
+    <div class="cb"><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p>
+      <div class="keys"><span>${String(p.num.in).replace('.',',')}″ · ${p.num.hz} Hz</span><span>${mah(p)}</span><span>${p.num.w} W</span><span>${p.num.nc} ${p.num.nc>1?'cámaras':'cámara'}</span></div>
+      <div class="acts"><button class="btn b-g" type="button" data-info="${p.id}">Saber más</button><button class="btn b-o" type="button" data-cmp="${p.id}">Comparar</button></div>
+      <a class="amz" href="${amz(p)}" target="_blank" rel="nofollow sponsored noopener">Ver precio actual en Amazon</a>
+    </div></article>`).join(''):`<div class="empty"><strong>No hay teléfonos con esos filtros.</strong><br>Prueba con otra marca o amplía el rango de precio.<br><br><button class="btn b-o" type="button" id="reset">Quitar filtros</button></div>`;
+}
+function setBrand(b){st.b=b;document.querySelectorAll('#brands .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b===b))}
+$('#brands').addEventListener('click',e=>{const t=e.target.closest('.chip');if(!t)return;setBrand(t.dataset.b);st.ex=null;renderGrid()});
+$('#q').addEventListener('input',e=>{st.q=e.target.value;renderGrid()});
+$('#fp').addEventListener('change',e=>{st.pr=e.target.value;renderGrid()});
+$('#so').addEventListener('change',e=>{st.so=e.target.value;renderGrid()});
+function resetAll(){setBrand('Todas');st.q='';st.pr='all';st.so='rec';st.ex=null;$('#q').value='';$('#fp').value='all';$('#so').value='rec';renderGrid()}
+$('#heroForm').addEventListener('submit',e=>{e.preventDefault();resetAll();st.q=$('#heroQ').value;$('#q').value=st.q;renderGrid();$('#catalogo').scrollIntoView()});
+document.querySelector('.qk').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;resetAll();const k=t.dataset.q;
+  if(k==='cam')st.ex='cam';if(k==='fold')st.ex='fold';if(k==='bat'){st.so='bat';$('#so').value='bat'}if(k==='cheap'){st.pr='0-500';$('#fp').value='0-500'}
+  renderGrid();$('#catalogo').scrollIntoView()});
+
+/* Elecciones rápidas */
+const PK=[['Mejor en general','s26u','Lo tiene todo: cámaras con doble zoom, S Pen y 7 años de soporte.'],['Mejor cámara','x17u','Sensor de 1″ y zoom óptico continuo: lo más cercano a una cámara.'],['Más autonomía','fx9p','7.500 mAh para olvidarte del cargador hasta dos días.'],['Mejor calidad‑precio','pocof7','Rendimiento de gama alta y 6.500 mAh por menos de 450 €.'],['Mejor compacto','ip17p','Pantalla de 6,3″ con cámaras de Pro Max.'],['Mejor plegable','zf7','Una tablet de 8″ que cabe en el bolsillo.']];
+$('#pk').innerHTML=PK.map(([t,id,s])=>{const p=byId(id);return `<button class="pkc" type="button" data-info="${id}">${pic(p)}<div><small>${esc(t)}</small><strong>${esc(p.n)}</strong><span>${esc(s)}</span></div></button>`}).join('');
+
+/* Comparación */
+const R=[
+ ['Precio de lanzamiento',p=>eur(p.p),p=>p.p,'min'],
+ ['Pantalla',p=>String(p.num.in).replace('.',',')+'″ · '+p.res,p=>p.num.in,null],
+ ['Frecuencia de refresco',p=>p.hzt,p=>p.num.hz,'max'],
+ ['Procesador',p=>p.chip],
+ ['RAM',p=>p.ramt,p=>p.num.ram,'max'],
+ ['Almacenamiento',p=>p.sto,p=>p.num.st,'max'],
+ ['Cámaras traseras',p=>p.num.nc+(p.num.nc>1?' cámaras':' cámara'),p=>p.num.nc,'max'],
+ ['Cámara principal',p=>p.cm],
+ ['Teleobjetivo',p=>p.ct||'No tiene'],
+ ['Cámara frontal',p=>p.cf],
+ ['Batería',p=>mah(p),p=>p.num.mah,'max'],
+ ['Carga con cable',p=>p.num.w+' W',p=>p.num.w,'max'],
+ ['Carga inalámbrica',p=>p.wl],
+ ['Peso',p=>p.num.g+' g',p=>p.num.g,'min'],
+ ['Resistencia',p=>p.ip],
+ ['Actualizaciones',p=>p.updt,p=>p.num.upd,'max']
+];
+function cmpHTML(ids){
+  const L=ids.map(byId).filter(Boolean);
+  const wins=L.map(()=>0);
+  const head=`<thead><tr><th scope="col">Característica</th>${L.map(p=>`<th scope="col"><div class="ch">${pic(p)}<strong>${esc(p.n)}</strong><a class="amz" style="padding:0;text-align:left" href="${amz(p)}" target="_blank" rel="nofollow sponsored noopener">Ver en Amazon</a></div></th>`).join('')}</tr></thead>`;
+  const body=R.map(([lab,f,v,dir])=>{
+    let best=null,mx=0;
+    if(v){const vals=L.map(v);mx=Math.max(...vals);if(dir&&L.length>1){const t=dir==='max'?Math.max(...vals):Math.min(...vals);if(vals.filter(x=>x===t).length<L.length)best=t}}
+    return `<tr><th scope="row" class="rl">${esc(lab)}</th>${L.map((p,i)=>{const val=v?v(p):null;const b=best!==null&&val===best;if(b)wins[i]++;
+      const bar=v&&dir&&mx>0&&(lab==='Batería'||lab==='Carga con cable'||lab==='Peso'||lab==='Precio de lanzamiento')?`<div class="mb"><i style="width:${Math.round(val/mx*100)}%"></i></div>`:'';
+      return `<td class="${b?'best':''}">${esc(f(p))}${b?'<span class="win">Mejor</span>':''}${bar}</td>`}).join('')}</tr>`}).join('');
+  const top=Math.max(...wins);
+  const verd=L.length>1?`<div class="verd">${L.map((p,i)=>`<div><strong>${esc(p.n)}${wins[i]===top&&top>0?' · gana más apartados':''}</strong>Gana en ${wins[i]} ${wins[i]===1?'apartado':'apartados'}. Ideal para: ${esc(p.ideal.join(', ').toLowerCase())}.</div>`).join('')}</div>`:'';
+  return `<div class="scroll"><table class="ct">${head}<tbody>${body}</tbody></table></div>${verd}`;
+}
+const opts=(sel,none)=>(none?'<option value="">— Ninguno —</option>':'')+BR.map(b=>`<optgroup label="${esc(b)}">${P.filter(p=>p.b===b).map(p=>`<option value="${p.id}"${p.id===sel?' selected':''}>${esc(p.n)}</option>`).join('')}</optgroup>`).join('');
+const C=['ip17p','s26u','px10p'];
+['c1','c2','c3'].forEach((k,i)=>{$('#'+k).innerHTML=opts(C[i],i===2)});
+function renderMain(){$('#cmpMain').innerHTML=cmpHTML(['c1','c2','c3'].map(k=>$('#'+k).value).filter(Boolean))}
+['c1','c2','c3'].forEach(k=>$('#'+k).addEventListener('change',renderMain));
+
+/* Ventana de detalle */
+let cur=null,lastFocus=null;
+const G=p=>[
+ ['Pantalla',[['Tamaño',String(p.num.in).replace('.',',')+' pulgadas'],['Tipo',p.scr],['Resolución',p.res],['Refresco',p.hzt]]],
+ ['Rendimiento',[['Procesador',p.chip],['RAM',p.ramt],['Almacenamiento',p.sto]]],
+ ['Cámaras',[['Principal',p.cm],['Gran angular',p.cu||'No tiene'],['Teleobjetivo',p.ct||'No tiene'],['Frontal',p.cf],['Vídeo',p.vid]]],
+ ['Batería y carga',[['Capacidad',p.bat],['Con cable',p.ch||p.num.w+' W'],['Inalámbrica',p.wl]]],
+ ['Diseño',[['Peso',p.num.g+' g'],['Medidas',p.dims],['Materiales',p.mat],['Resistencia',p.ip]]],
+ ['Software y conexión',[['Sistema',p.os],['Actualizaciones',p.updt],['Conectividad',p.conn],['Extras',p.ext]]]
+];
+function tab(w){const i=w==='info';$('#tInfo').setAttribute('aria-selected',i);$('#tCmp').setAttribute('aria-selected',!i);$('#pInfo').hidden=!i;$('#pCmp').hidden=i}
+function renderModalCmp(){$('#cmpModal').innerHTML=cmpHTML([cur.id,$('#m2').value,$('#m3').value].filter(Boolean))}
+function openP(id,w){
+  const p=byId(id);if(!p)return;cur=p;lastFocus=document.activeElement;
+  $('#mPic').innerHTML=pic(p);$('#mTitle').textContent=p.n;$('#mDesc').textContent=p.d;$('#mPrice').textContent='Lanzamiento: '+eur(p.p);
+  $('#pInfo').innerHTML=`<div class="hl"><div><small>Pantalla</small><strong>${String(p.num.in).replace('.',',')}″ · ${p.num.hz} Hz</strong></div><div><small>Batería</small><strong>${mah(p)}</strong></div><div><small>Carga</small><strong>${p.num.w} W</strong></div><div><small>Peso</small><strong>${p.num.g} g</strong></div></div>
+   <div class="pc"><div class="p"><h4>Lo mejor</h4><ul>${p.pros.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="c"><h4>A tener en cuenta</h4><ul>${p.cons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+   <div class="spec">${G(p).map(([h,r])=>`<div class="sg"><h4>${esc(h)}</h4><dl>${r.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>`).join('')}</div>
+   <div class="mf"><a class="btn b-a" href="${amz(p)}" target="_blank" rel="nofollow sponsored noopener">Ver precio actual en Amazon</a><button class="btn b-o" type="button" id="goCmp">Compararlo con otro</button><span class="sub">Ideal para: ${esc(p.ideal.join(', ').toLowerCase())}</span></div>`;
+  const rivals=P.filter(x=>x.id!==p.id);
+  const near=[...rivals].sort((a,b)=>Math.abs(a.p-p.p)-Math.abs(b.p-p.p))[0];
+  $('#m2').innerHTML=opts(near.id,false).replace(`<option value="${p.id}">${esc(p.n)}</option>`,'');
+  $('#m3').innerHTML=opts('',true).replace(`<option value="${p.id}">${esc(p.n)}</option>`,'');
+  renderModalCmp();tab(w);
+  $('#ov').classList.add('on');$('#ov').setAttribute('aria-hidden','false');$('#ov').scrollTop=0;document.body.style.overflow='hidden';$('#mClose').focus();
+}
+function closeP(){$('#ov').classList.remove('on');$('#ov').setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-info]'),b=e.target.closest('[data-cmp]');
+  if(a)openP(a.dataset.info,'info');if(b)openP(b.dataset.cmp,'cmp');
+  if(e.target.id==='reset')resetAll();
+  if(e.target.id==='goCmp')tab('cmp');
+});
+$('#tInfo').addEventListener('click',()=>tab('info'));$('#tCmp').addEventListener('click',()=>tab('cmp'));
+$('#m2').addEventListener('change',renderModalCmp);$('#m3').addEventListener('change',renderModalCmp);
+$('#mClose').addEventListener('click',closeP);
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeP()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').classList.contains('on'))closeP()});
+
+renderGrid();renderMain();
+}
+</script>
+</body>
+</html>
